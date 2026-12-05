@@ -324,6 +324,28 @@ html:not(.no-intro) .hero h1 .w:nth-child(3)>span{animation-delay:2.74s}
 html:not(.no-intro) .hero h1 .w:nth-child(4)>span{animation-delay:2.86s}
 html:not(.no-intro) .hero h1 .w:nth-child(5)>span{animation-delay:2.98s}
 
+
+/* --- canlı demo --- */
+.laptop{border:1px solid var(--line-strong);background:var(--bg-2);box-shadow:0 50px 120px -50px rgba(0,0,0,.95),0 0 0 1px rgba(244,244,242,.04) inset}
+.lbar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.lbar>i{width:9px;height:9px;border:1px solid var(--mute);border-radius:50%;display:block}
+.lbar .tabs{display:flex;gap:6px;margin-left:14px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.lbar .tabs::-webkit-scrollbar{display:none}
+.tab{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);background:transparent;border:1px solid transparent;padding:8px 14px;cursor:pointer;white-space:nowrap;transition:color .25s,border-color .25s}
+.tab:hover{color:var(--fg)}
+.tab.on{color:var(--fg);border-color:var(--line-strong)}
+.lbar .open{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.lbar .open:hover{color:var(--fg)}
+.screen{position:relative;height:clamp(300px,52vw,600px);overflow:hidden;background:#0b0b0b}
+.pane{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s}
+.pane.on{opacity:1;visibility:visible}
+.pane .lvs2{width:1280px;height:3200px;transform-origin:0 0;transform:scale(var(--s2,.9))}
+.pane iframe{width:1280px;height:3200px;border:0;display:block;pointer-events:none;background:#fff;animation:dscroll 40s ease-in-out infinite alternate}
+.pane img{display:block;width:100%;height:auto;animation:dscrollp 36s ease-in-out infinite alternate}
+@keyframes dscroll{0%,6%{transform:none}100%{transform:translateY(-2000px)}}
+@keyframes dscrollp{0%,6%{transform:none}100%{transform:translateY(-60%)}}
+.pane .badge{position:absolute;right:14px;bottom:14px;z-index:2;font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;background:rgba(8,8,10,.8);border:1px solid var(--line-strong);padding:6px 10px}
+
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "name": "Ataç Group", "description": "Web tasarım, kurumsal web siteleri, e-ticaret ve SEO hizmetleri veren web tasarım ajansı.", "telephone": "+905457633606", "areaServed": "TR", "image": "https://sakaryalicekici.com/img/og.png"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Bir web sitesi ne kadar sürede hazırlanır?", "acceptedAnswer": {"@type": "Answer", "text": "Süre, sayfa sayısına ve istenen özelliklere göre değişir. İlk görüşmeden sonra size net bir takvim veriyoruz."}}, {"@type": "Question", "name": "Fiyatı neye göre belirliyorsunuz?", "acceptedAnswer": {"@type": "Answer", "text": "Sayfa sayısı, istenen özellikler ve SEO kapsamına göre. Önce ihtiyacınızı dinliyor, ardından yazılı bir teklif sunuyoruz."}}, {"@type": "Question", "name": "Google'da ilk sırada çıkmayı garanti ediyor musunuz?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Arama sonuçlarını arama motorları belirler ve kimse sıralama garantisi veremez. Biz teknik yapıyı, hızı ve içeriği doğru kurarak görünürlük şansınızı artırırız."}}, {"@type": "Question", "name": "Yayına çıktıktan sonra destek veriyor musunuz?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Güncelleme, yedekleme, güvenlik ve içerik desteği için bakım hizmetimiz var."}}, {"@type": "Question", "name": "Mevcut sitemi yenileyebilir misiniz?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Mevcut sitenizi inceler, yenilemeye değer yanları korur ve tasarımı ile yapıyı güncelleriz."}}, {"@type": "Question", "name": "Alan adı ve barındırma konusunda yardımcı oluyor musunuz?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, projenize uygun alan adı ve barındırma seçeneklerinde sizi yönlendiriyoruz."}}]}]}</script>
 </head>
@@ -341,6 +363,7 @@ html:not(.no-intro) .hero h1 .w:nth-child(5)>span{animation-delay:2.98s}
     <div class="navr"><nav>
       <ul>
         <li><a href="#isler">İşler</a></li>
+        <li><a href="#demo">Demo</a></li>
         <li><a href="#hizmetler">Hizmetler</a></li>
         <li><a href="#seo">SEO</a></li>
         <li><a href="#surec">Süreç</a></li>
@@ -442,6 +465,28 @@ html:not(.no-intro) .hero h1 .w:nth-child(5)>span{animation-delay:2.98s}
         </article>
       </div>
       <p class="works-note">DKL Oto Kurtarma ve SadeceSigorta canlı yayındaki gerçek projelerdir. Diğer iki çalışma konsept örnektir, gerçek müşteri projesi değildir.</p>
+    </div>
+  </section>
+
+  <section class="block" id="demo">
+    <div class="wrap">
+      <div class="head rv">
+        <div>
+          <span class="eyebrow">Canlı demo</span>
+          <h2>Sitelerimiz, gerçek hâliyle</h2>
+        </div>
+        <p>Aşağıdaki pencerede yaptığımız sitelerden biri canlı olarak gezinir. Sekmelerle diğerine geçebilirsiniz.</p>
+      </div>
+      <div class="laptop rv">
+        <div class="lbar"><i></i><i></i><i></i>
+          <div class="tabs" role="tablist"><button class="tab on" role="tab" aria-selected="true" data-t="dkl">DKL Oto Kurtarma</button><button class="tab" role="tab" aria-selected="false" data-t="sig">SadeceSigorta</button></div>
+          <a class="open" id="demo-open" href="https://akalayciotocekici.com/" target="_blank" rel="noopener">Siteyi aç ↗</a>
+        </div>
+        <div class="screen" id="demo-screen">
+          <div class="pane on" data-p="dkl"><div class="lvs2"><iframe src="https://akalayciotocekici.com/" title="DKL Oto Kurtarma canlı önizleme" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></div>
+          <div class="pane" data-p="sig"><img src="img/sadecesigorta.jpg" width="900" height="2250" alt="SadeceSigorta ana sayfa görüntüsü" loading="lazy"><span class="badge">Ekran görüntüsü</span></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -580,6 +625,14 @@ html:not(.no-intro) .hero h1 .w:nth-child(5)>span{animation-delay:2.98s}
       w.addEventListener("pointerleave",function(){sh.style.transform="";});});
   }
   setTimeout(function(){var i=document.getElementById("intro");if(i)i.remove();},3600);
+  var scr=document.getElementById("demo-screen");
+  function fit2(){if(scr)scr.style.setProperty("--s2",(scr.clientWidth/1280).toFixed(4));}
+  fit2();window.addEventListener("resize",fit2);
+  var urls={dkl:"https://akalayciotocekici.com/",sig:"http://sadecesigortam.com/"};
+  document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+    document.querySelectorAll(".tab").forEach(function(x){var on=x===t;x.classList.toggle("on",on);x.setAttribute("aria-selected",on);});
+    document.querySelectorAll(".pane").forEach(function(p){p.classList.toggle("on",p.getAttribute("data-p")===t.getAttribute("data-t"));});
+    document.getElementById("demo-open").href=urls[t.getAttribute("data-t")];});});
   var form = document.getElementById("contact-form");
   var note = document.getElementById("form-note");
   form.addEventListener("submit", function (e) {
