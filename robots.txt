@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://sakaryalicekici.com/sitemap.xml

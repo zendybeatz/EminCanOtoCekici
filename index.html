@@ -9,6 +9,8 @@
 <meta property="og:description" content="Premium web tasarımı, hızlı altyapı ve SEO uyumlu yapı.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
+<meta property="og:image" content="https://sakaryalicekici.com/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#08080a">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -295,7 +297,17 @@ main{counter-reset:sec}
 }
 @media (hover:none){.spot{display:none}}
 @media (prefers-reduced-motion:reduce){.hero .orb{animation:none}.progress{display:none}}
+
+.faq{border-top:1px solid var(--line)}
+.qa{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font-family:var(--font-display);font-weight:300;font-size:clamp(19px,2.4vw,26px);letter-spacing:.02em}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";font-family:var(--font-mono);font-size:22px;color:var(--mute);transition:transform .35s}
+.qa[open] summary::after{transform:rotate(45deg);color:var(--fg)}
+.qa p{margin:0;padding:0 0 26px;max-width:70ch;color:var(--mute)}
+.qa summary:hover{color:#fff}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "name": "Ataç Group", "description": "Web tasarım, kurumsal web siteleri, e-ticaret ve SEO hizmetleri veren web tasarım ajansı.", "telephone": "+905457633606", "areaServed": "TR", "image": "https://sakaryalicekici.com/img/og.png"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Bir web sitesi ne kadar sürede hazırlanır?", "acceptedAnswer": {"@type": "Answer", "text": "Süre, sayfa sayısına ve istenen özelliklere göre değişir. İlk görüşmeden sonra size net bir takvim veriyoruz."}}, {"@type": "Question", "name": "Fiyatı neye göre belirliyorsunuz?", "acceptedAnswer": {"@type": "Answer", "text": "Sayfa sayısı, istenen özellikler ve SEO kapsamına göre. Önce ihtiyacınızı dinliyor, ardından yazılı bir teklif sunuyoruz."}}, {"@type": "Question", "name": "Google'da ilk sırada çıkmayı garanti ediyor musunuz?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Arama sonuçlarını arama motorları belirler ve kimse sıralama garantisi veremez. Biz teknik yapıyı, hızı ve içeriği doğru kurarak görünürlük şansınızı artırırız."}}, {"@type": "Question", "name": "Yayına çıktıktan sonra destek veriyor musunuz?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Güncelleme, yedekleme, güvenlik ve içerik desteği için bakım hizmetimiz var."}}, {"@type": "Question", "name": "Mevcut sitemi yenileyebilir misiniz?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Mevcut sitenizi inceler, yenilemeye değer yanları korur ve tasarımı ile yapıyı güncelleriz."}}, {"@type": "Question", "name": "Alan adı ve barındırma konusunda yardımcı oluyor musunuz?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, projenize uygun alan adı ve barındırma seçeneklerinde sizi yönlendiriyoruz."}}]}]}</script>
 </head>
 <body>
 <div class="progress" id="progress" aria-hidden="true"></div>
@@ -477,6 +489,19 @@ main{counter-reset:sec}
     </div>
   </section>
 
+    <section class="block" id="sss">
+    <div class="wrap">
+      <div class="head rv">
+        <div>
+          <span class="eyebrow">Sık sorulanlar</span>
+          <h2>Merak ettikleriniz</h2>
+        </div>
+        <p>Başlamadan önce en çok sorulan sorular. Aklınıza takılan başka bir şey varsa bize yazın.</p>
+      </div>
+      <div class="faq rv"><details class="qa"><summary>Bir web sitesi ne kadar sürede hazırlanır?</summary><p>Süre, sayfa sayısına ve istenen özelliklere göre değişir. İlk görüşmeden sonra size net bir takvim veriyoruz.</p></details><details class="qa"><summary>Fiyatı neye göre belirliyorsunuz?</summary><p>Sayfa sayısı, istenen özellikler ve SEO kapsamına göre. Önce ihtiyacınızı dinliyor, ardından yazılı bir teklif sunuyoruz.</p></details><details class="qa"><summary>Google'da ilk sırada çıkmayı garanti ediyor musunuz?</summary><p>Hayır. Arama sonuçlarını arama motorları belirler ve kimse sıralama garantisi veremez. Biz teknik yapıyı, hızı ve içeriği doğru kurarak görünürlük şansınızı artırırız.</p></details><details class="qa"><summary>Yayına çıktıktan sonra destek veriyor musunuz?</summary><p>Evet. Güncelleme, yedekleme, güvenlik ve içerik desteği için bakım hizmetimiz var.</p></details><details class="qa"><summary>Mevcut sitemi yenileyebilir misiniz?</summary><p>Evet. Mevcut sitenizi inceler, yenilemeye değer yanları korur ve tasarımı ile yapıyı güncelleriz.</p></details><details class="qa"><summary>Alan adı ve barındırma konusunda yardımcı oluyor musunuz?</summary><p>Evet, projenize uygun alan adı ve barındırma seçeneklerinde sizi yönlendiriyoruz.</p></details></div>
+    </div>
+  </section>
+
   <section class="block" id="iletisim">
     <div class="wrap contact">
       <div class="rv">
@@ -508,7 +533,7 @@ main{counter-reset:sec}
 <footer>
   <div class="wrap">
     <a class="brand" href="#top">ATAÇ <span style="letter-spacing:.4em;font-size:11px;color:var(--mute)">GROUP</span></a>
-    <div class="links"><a href="#isler">İşler</a><a href="#hizmetler">Hizmetler</a><a href="#iletisim">İletişim</a><a href="tel:+905457633606">0 545 763 36 06</a></div>
+    <div class="links"><a href="#isler">İşler</a><a href="#hizmetler">Hizmetler</a><a href="#sss">SSS</a><a href="#iletisim">İletişim</a><a href="tel:+905457633606">0 545 763 36 06</a></div>
     <small>© 2026 ATAÇ GROUP · WEB TASARIM · SEO</small>
   </div>
 </footer>
