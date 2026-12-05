@@ -2,18 +2,478 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ATAÇ Group</title>
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#0E0F12">
-<link rel="icon" href="favicon.png" type="image/png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ataç Group | Web Tasarım ve SEO Ajansı</title>
+<meta name="description" content="Ataç Group: premium web tasarım, kurumsal web siteleri, e-ticaret ve SEO. Sakarya merkezli web tasarım ajansı.">
+<meta property="og:title" content="Ataç Group | Web Tasarım ve SEO Ajansı">
+<meta property="og:description" content="Premium web tasarımı, hızlı altyapı ve SEO uyumlu yapı.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Manrope:wght@300;400;500&family=IBM+Plex+Mono:wght@300;400&display=swap">
 <style>
-html,body{height:100%;margin:0}
-body{background:#0E0F12;display:flex;align-items:center;justify-content:center}
-img{width:min(60vw,320px);height:auto}
+:root {
+  --bg: #0a0a0a;
+  --bg-2: #111111;
+  --fg: #f4f4f2;
+  --mute: #9a9a96;
+  --line: rgba(244,244,242,.16);
+  --line-strong: rgba(244,244,242,.7);
+  --focus: #f4f4f2;
+  --glow: rgba(244,244,242,.09);
+  --font-display: "Jost", "Futura", "Century Gothic", sans-serif;
+  --font-body: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f3f3f1; --bg-2: #eaeae7; --fg: #0b0b0b; --mute: #5d5d5a;
+    --line: rgba(11,11,11,.18); --line-strong: rgba(11,11,11,.6); --focus: #0b0b0b; --glow: rgba(11,11,11,.07);
+    color-scheme: light;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-weight: 300; font-size: 16px; line-height: 1.7;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 1px solid var(--focus); outline-offset: 4px; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+.eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--mute); font-weight: 300; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 200; margin: 0; text-wrap: balance; }
+
+@keyframes rv { from { opacity: 0; transform: translateY(44px); } to { opacity: 1; transform: none; } }
+@supports (animation-timeline: view()) {
+  .rv { animation: rv linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+}
+
+.nav { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 14px; font-family: var(--font-display); font-weight: 300; letter-spacing: .42em; font-size: 15px; }
+.brand svg { width: 26px; height: 24px; }
+.nav ul { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; flex-wrap: wrap; }
+.nav ul a { font-family: var(--font-mono); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--mute); transition: color .25s; }
+.nav ul a:hover { color: var(--fg); }
+
+.hero { position: relative; padding-block: clamp(56px, 9vw, 112px) clamp(44px, 7vw, 84px); --mx: 50%; --my: 30%; }
+.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(520px circle at var(--mx) var(--my), var(--glow), transparent 70%); }
+.hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 72px 72px; opacity: .3;
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 35%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse 60% 70% at 50% 35%, #000 0%, transparent 75%);
+}
+.hero .wrap { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 26px; }
+.mark { width: clamp(96px, 16vw, 150px); height: auto; overflow: visible; }
+.mark path { fill: none; stroke: var(--fg); stroke-width: 3; stroke-linejoin: miter; stroke-dasharray: 1; animation: draw 2.2s cubic-bezier(.6,.05,.25,1) both; }
+.mark path:nth-child(2) { animation-delay: .25s; }
+.mark path:nth-child(3) { animation-delay: .5s; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.hero h1 { font-size: clamp(38px, 8.2vw, 104px); line-height: 1.04; letter-spacing: .005em; max-width: 14ch; }
+.hero h1 .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; }
+.hero h1 .w > span { display: inline-block; animation: rise 1.1s cubic-bezier(.2,.8,.2,1) both; }
+.hero h1 .w:nth-child(2) > span { animation-delay: .12s; }
+.hero h1 .w:nth-child(3) > span { animation-delay: .24s; }
+.hero h1 .w:nth-child(4) > span { animation-delay: .36s; }
+.hero h1 .w:nth-child(5) > span { animation-delay: .48s; }
+@keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
+.hero h1 em { font-style: normal; font-weight: 300; }
+.hero p.lead { max-width: 54ch; color: var(--mute); margin: 0; font-size: 17px; }
+.cta { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+.btn { display: inline-flex; align-items: center; gap: 12px; padding: 14px 26px; border: 1px solid var(--line-strong); font-family: var(--font-mono); font-size: 11px; letter-spacing: .24em; text-transform: uppercase; background: transparent; color: var(--fg); cursor: pointer; transition: background .3s, color .3s; }
+.btn:hover { background: var(--fg); color: var(--bg); }
+.btn.solid { background: var(--fg); color: var(--bg); }
+.btn.solid:hover { background: transparent; color: var(--fg); }
+
+.ticker { border-block: 1px solid var(--line); overflow: hidden; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); }
+.ticker .track { display: flex; width: max-content; animation: slide 38s linear infinite; }
+.ticker span { font-family: var(--font-display); font-weight: 200; font-size: clamp(22px, 3.4vw, 40px); letter-spacing: .08em; padding: 18px 0; white-space: nowrap; }
+.ticker span::after { content: "/"; margin-inline: 28px; color: var(--mute); }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+section.block { padding-block: clamp(56px, 9vw, 110px); border-top: 1px solid var(--line); }
+.head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 24px 64px; align-items: end; margin-bottom: clamp(36px, 6vw, 72px); }
+.head h2 { font-size: clamp(30px, 5vw, 60px); line-height: 1.1; margin-top: 12px; }
+.head p { margin: 0; color: var(--mute); max-width: 52ch; }
+.ticker + section.block { border-top: 0; }
+
+.works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 5vw, 64px) clamp(24px, 4vw, 56px); }
+.work { min-width: 0; }
+.work:nth-child(even) { margin-top: clamp(0px, 6vw, 80px); }
+.shot { border: 1px solid var(--line-strong); background: var(--bg-2); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.work:hover .shot { transform: translateY(-8px); }
+.shot .bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.shot .bar i { width: 7px; height: 7px; border: 1px solid var(--mute); border-radius: 50%; display: block; }
+.shot .bar span { margin-left: 12px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; color: var(--mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vp { height: 300px; overflow: hidden; position: relative; }
+.pg { height: 760px; background: var(--p-bg); color: var(--p-ink); font-family: var(--font-display); transition: transform 6s cubic-bezier(.45,0,.2,1); animation: peek 9s ease-in-out infinite; }
+.work:hover .pg { animation: none; transform: translateY(-460px); }
+@keyframes peek { 0%, 12% { transform: none; } 55%, 70% { transform: translateY(-460px); } 100% { transform: none; } }
+.pn { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; font-size: 13px; letter-spacing: .3em; font-weight: 400; }
+.pn b { display: flex; gap: 14px; }
+.pn b i { width: 28px; height: 3px; background: var(--p-ink); opacity: .35; display: block; }
+.ph { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; padding: 18px 22px 26px; align-items: center; }
+.ph h4 { margin: 0 0 12px; font-size: 30px; line-height: 1.05; font-weight: 300; }
+.ph p { margin: 0 0 16px; font-family: var(--font-body); font-size: 11px; line-height: 1.6; opacity: .65; }
+.ph .pb { display: inline-block; padding: 8px 16px; background: var(--p-ac); color: var(--p-bg); font-size: 10px; letter-spacing: .2em; font-family: var(--font-mono); }
+.pimg { aspect-ratio: 4 / 5; background: linear-gradient(155deg, var(--p-ac), var(--p-ink)); position: relative; overflow: hidden; }
+.pimg::after { content: ""; position: absolute; width: 60%; aspect-ratio: 1; border-radius: 50%; right: -12%; bottom: -10%; background: var(--p-bg); opacity: .22; animation: drift 7s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate(-30%, -26%) scale(1.25); } }
+.pc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 10px 22px 22px; }
+.pc div { height: 120px; background: var(--p-ink); opacity: .08; }
+.pc div:nth-child(2) { background: var(--p-ac); opacity: .5; }
+.pt { padding: 14px 22px 28px; }
+.pt h5 { margin: 0 0 8px; font-size: 22px; font-weight: 300; }
+.pt i { display: block; height: 5px; background: var(--p-ink); opacity: .14; margin-bottom: 8px; }
+.pt i:nth-of-type(2) { width: 70%; } .pt i:nth-of-type(3) { width: 45%; }
+.pw { margin: 4px 22px 22px; height: 150px; background: var(--p-ink); color: var(--p-bg); display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 200; letter-spacing: .1em; }
+.work .meta { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding-top: 22px; flex-wrap: wrap; }
+.work h3 { font-size: clamp(22px, 2.6vw, 30px); font-weight: 300; letter-spacing: .03em; }
+.work p { margin: 8px 0 14px; color: var(--mute); font-size: 15px; max-width: 46ch; }
+.tags { display: flex; gap: 8px; flex-wrap: wrap; padding: 0; margin: 0; list-style: none; }
+.tags li { font-family: var(--font-mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; border: 1px solid var(--line-strong); padding: 5px 10px; }
+.works-note { margin: 48px 0 0; text-align: center; color: var(--mute); font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; }
+
+.svc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.cell { padding: 34px 30px 40px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-width: 0; position: relative; overflow: hidden; transition: background .4s; }
+.cell::before { content: ""; position: absolute; left: 0; bottom: 0; height: 1px; width: 0; background: var(--fg); transition: width .6s cubic-bezier(.2,.8,.2,1); }
+.cell:hover { background: var(--bg-2); }
+.cell:hover::before { width: 100%; }
+.cell .eyebrow { display: block; margin-bottom: 40px; }
+.cell h3 { font-size: 25px; font-weight: 300; letter-spacing: .03em; margin-bottom: 12px; }
+.cell p { margin: 0; color: var(--mute); font-size: 15px; }
+
+.seo { background: var(--bg-2); margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
+.seo-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+.serp { border: 1px solid var(--line-strong); padding: 22px; background: var(--bg); min-width: 0; overflow: hidden; }
+.q { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line-strong); border-radius: 999px; padding: 11px 18px; font-family: var(--font-body); font-size: 15px; margin-bottom: 22px; }
+.q svg { width: 16px; height: 16px; flex: none; stroke: var(--mute); fill: none; stroke-width: 1.5; }
+.q .typed { overflow: hidden; white-space: nowrap; width: 0; border-right: 1px solid var(--fg); animation: type 9s steps(22, end) infinite; }
+@keyframes type { 0% { width: 0; } 20%, 100% { width: 22ch; } }
+.res { padding: 14px 0 16px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 4px 12px; }
+.res .rk { font-family: var(--font-mono); font-size: 12px; color: var(--mute); padding-top: 3px; }
+.res .u { font-family: var(--font-mono); font-size: 11px; color: var(--mute); letter-spacing: .04em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.res .t { font-family: var(--font-display); font-size: 20px; font-weight: 300; line-height: 1.3; }
+.res .d { font-size: 13px; color: var(--mute); line-height: 1.6; margin: 0; }
+.res.you { animation: climb 9s cubic-bezier(.2,.8,.2,1) infinite; position: relative; }
+.res.you::after { content: "Sizin siteniz"; position: absolute; right: 0; top: 14px; font-family: var(--font-mono); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; border: 1px solid var(--line-strong); padding: 3px 8px; }
+@keyframes climb { 0%, 26% { transform: translateY(330px); opacity: .5; } 50%, 100% { transform: none; opacity: 1; } }
+.res.o2 { animation: down 9s cubic-bezier(.2,.8,.2,1) infinite; }
+@keyframes down { 0%, 26% { transform: translateY(-112px); } 50%, 100% { transform: none; } }
+.checks { list-style: none; margin: 28px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.checks li { display: flex; align-items: center; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line); font-family: var(--font-display); font-size: 21px; font-weight: 300; letter-spacing: .02em; }
+.checks svg { width: 22px; height: 22px; flex: none; }
+.checks svg circle { fill: none; stroke: var(--line-strong); stroke-width: 1; }
+.checks svg path { fill: none; stroke: var(--fg); stroke-width: 1.6; stroke-dasharray: 1; animation: tick 5s ease-in-out infinite; }
+.checks li:nth-child(2) svg path { animation-delay: .25s; } .checks li:nth-child(3) svg path { animation-delay: .5s; }
+.checks li:nth-child(4) svg path { animation-delay: .75s; } .checks li:nth-child(5) svg path { animation-delay: 1s; } .checks li:nth-child(6) svg path { animation-delay: 1.25s; }
+@keyframes tick { 0% { stroke-dashoffset: 1; } 18%, 88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+.seo h2 { font-size: clamp(30px, 5vw, 60px); line-height: 1.1; margin: 12px 0 18px; }
+.seo p.t { color: var(--mute); margin: 0; max-width: 50ch; }
+
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.step { padding: 28px 28px 0 0; min-width: 0; }
+.step .bar { height: 1px; background: var(--line-strong); position: relative; margin-bottom: 26px; overflow: visible; }
+.step .bar::before { content: ""; position: absolute; left: 0; top: -4px; width: 9px; height: 9px; border: 1px solid var(--fg); background: var(--bg); border-radius: 50%; }
+.step .bar::after { content: ""; position: absolute; left: 0; top: -1px; height: 3px; width: 36px; background: var(--fg); animation: run 4.5s cubic-bezier(.6,0,.3,1) infinite; }
+.step:nth-child(2) .bar::after { animation-delay: .3s; } .step:nth-child(3) .bar::after { animation-delay: .6s; } .step:nth-child(4) .bar::after { animation-delay: .9s; }
+@keyframes run { 0% { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 36px); opacity: 0; } }
+.step h3 { font-size: 24px; font-weight: 300; letter-spacing: .04em; margin: 10px 0 8px; }
+.step p { margin: 0; color: var(--mute); font-size: 15px; }
+
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px 80px; }
+.contact h2 { font-size: clamp(34px, 6vw, 72px); line-height: 1.06; margin: 14px 0 20px; }
+.contact p { color: var(--mute); max-width: 44ch; margin: 0; }
+.contact .direct { margin-top: 26px; display: flex; flex-direction: column; gap: 8px; font-family: var(--font-mono); font-size: 13px; letter-spacing: .08em; }
+form { display: flex; flex-direction: column; gap: 26px; min-width: 0; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
+input, textarea, select { background: transparent; color: var(--fg); border: 0; border-bottom: 1px solid var(--line-strong); padding: 10px 0; font: inherit; font-size: 16px; border-radius: 0; width: 100%; min-width: 0; }
+textarea { resize: vertical; min-height: 96px; }
+select option { background: var(--bg); color: var(--fg); }
+.note { font-family: var(--font-mono); font-size: 12px; color: var(--mute); min-height: 1.6em; letter-spacing: .04em; }
+
+footer { border-top: 1px solid var(--line); padding-block: 36px 48px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; align-items: center; }
+footer .brand { font-size: 13px; }
+footer small { font-family: var(--font-mono); font-size: 11px; letter-spacing: .18em; color: var(--mute); }
+
+@media (max-width: 820px) {
+  .head, .contact, .seo-grid, .works { grid-template-columns: minmax(0, 1fr); }
+  .work:nth-child(even) { margin-top: 0; }
+  .nav ul { gap: 18px; }
+}
+@media (max-width: 520px) {
+  .nav ul { display: none; }
+  .vp { height: 240px; }
+  .ph h4 { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+  .q .typed { width: 22ch; }
+}
 </style>
 </head>
 <body>
-<img src="atac-logo.png" alt="ATAÇ Group" width="560" height="550">
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Ataç Group">
+      <svg viewBox="470 340 380 350" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="22"><path d="M641 363 L490 668 L550 668 L665 428 M641 363 L665 418 M665 428 L757 583 M632 595 L752 595 L790 665 L832 665"/></g></svg>
+      ATAÇ
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#isler">İşler</a></li>
+        <li><a href="#hizmetler">Hizmetler</a></li>
+        <li><a href="#seo">SEO</a></li>
+        <li><a href="#surec">Süreç</a></li>
+        <li><a href="#iletisim">İletişim</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="wrap">
+      <svg class="mark" viewBox="470 340 380 350" role="img" aria-label="Ataç Group logosu">
+        <path pathLength="1" d="M641 363 L490 668 L550 668 L665 428"/>
+        <path pathLength="1" d="M641 363 L665 418 L757 583"/>
+        <path pathLength="1" d="M632 595 L752 595 L790 665 L832 665"/>
+      </svg>
+      <span class="eyebrow">Ataç Group · Web Tasarım Ajansı</span>
+      <h1><span class="w"><span>Web’de</span></span> <span class="w"><span>fark</span></span> <span class="w"><span>yaratan,</span></span> <span class="w"><span><em>aranan</em></span></span> <span class="w"><span>siteler.</span></span></h1>
+      <p class="lead">Premium web tasarımı, hızlı altyapı ve SEO uyumlu yapı. Markanızın sitesini hem etkileyici görünen hem de arama sonuçlarında üst sıralara çıkan bir satış kanalına dönüştürüyoruz.</p>
+      <div class="cta">
+        <a class="btn solid" href="#iletisim">Projenizi başlatın</a>
+        <a class="btn" href="#isler">Çalışmaları görün</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="track">
+      <span>Web Tasarım</span><span>SEO</span><span>Kurumsal Web Sitesi</span><span>E-Ticaret</span><span>UI / UX</span><span>Hız Optimizasyonu</span><span>Teknik SEO</span><span>Mobil Uyumlu</span>
+      <span>Web Tasarım</span><span>SEO</span><span>Kurumsal Web Sitesi</span><span>E-Ticaret</span><span>UI / UX</span><span>Hız Optimizasyonu</span><span>Teknik SEO</span><span>Mobil Uyumlu</span>
+    </div>
+  </div>
+
+  <section class="block" id="isler">
+    <div class="wrap">
+      <div class="head rv">
+        <div>
+          <span class="eyebrow">Örnek çalışmalar</span>
+          <h2>Tasarladığımız web siteleri</h2>
+        </div>
+        <p>Her proje, markanın sektörüne ve hedef kitlesine göre sıfırdan kurgulanır. Üzerine gelin, siteler aşağı doğru kayarak sayfa akışını gösterir.</p>
+      </div>
+
+      <div class="works">
+        <article class="work rv">
+          <div class="shot">
+            <div class="bar"><i></i><i></i><i></i><span>novamimarlik.com</span></div>
+            <div class="vp"><div class="pg" style="--p-bg:#ece6dc;--p-ink:#1d1b19;--p-ac:#b2573a">
+              <div class="pn"><span>NOVA</span><b><i></i><i></i><i></i></b></div>
+              <div class="ph"><div><h4>Mekânın sessiz dili.</h4><p>İç mimari ve uygulama projeleri, plandan teslime tek ekiple.</p><span class="pb">PROJELER</span></div><div class="pimg"></div></div>
+              <div class="pc"><div></div><div></div><div></div></div>
+              <div class="pt"><h5>Seçilmiş projeler</h5><i></i><i></i><i></i></div>
+              <div class="pc"><div></div><div></div><div></div></div>
+              <div class="pw">BİR PROJE BAŞLATIN</div>
+            </div></div>
+          </div>
+          <div class="meta"><h3>Nova Mimarlık</h3><ul class="tags"><li>Kurumsal</li><li>Web Tasarım</li><li>SEO</li></ul></div>
+          <p>Portföy odaklı, görsel ağırlıklı kurumsal site. Proje sayfaları arama sonuçlarında ayrı ayrı bulunacak şekilde kurgulandı.</p>
+        </article>
+
+        <article class="work rv">
+          <div class="shot">
+            <div class="bar"><i></i><i></i><i></i><span>lumenklinik.com</span></div>
+            <div class="vp"><div class="pg" style="--p-bg:#e8f0f0;--p-ink:#12292d;--p-ac:#1f7f86">
+              <div class="pn"><span>LUMEN</span><b><i></i><i></i><i></i></b></div>
+              <div class="ph"><div><h4>Randevu, tek adımda.</h4><p>Uzman kadro, net bilgi ve kolay erişim. Muayene saatleri ve tedaviler tek sayfada.</p><span class="pb">RANDEVU AL</span></div><div class="pimg"></div></div>
+              <div class="pc"><div></div><div></div><div></div></div>
+              <div class="pt"><h5>Tedaviler</h5><i></i><i></i><i></i></div>
+              <div class="pc"><div></div><div></div><div></div></div>
+              <div class="pw">ÜCRETSİZ ÖN GÖRÜŞME</div>
+            </div></div>
+          </div>
+          <div class="meta"><h3>Lumen Klinik</h3><ul class="tags"><li>Sağlık</li><li>Yerel SEO</li><li>UI / UX</li></ul></div>
+          <p>Randevu dönüşümüne odaklanan, yerel aramalarda öne çıkacak şekilde yapılandırılmış klinik sitesi.</p>
+        </article>
+
+        <article class="work rv">
+          <div class="shot">
+            <div class="bar"><i></i><i></i><i></i><span>kiyimobilya.com</span></div>
+            <div class="vp"><div class="pg" style="--p-bg:#f1ece3;--p-ink:#2a2118;--p-ac:#8a6a3d">
+              <div class="pn"><span>KIYI</span><b><i></i><i></i><i></i></b></div>
+              <div class="ph"><div><h4>Evinize yakışan zanaat.</h4><p>El işçiliğiyle üretilen koltuk, masa ve aksesuarlar. Hızlı sipariş, güvenli ödeme.</p><span class="pb">KOLEKSİYON</span></div><div class="pimg"></div></div>
+              <div class="pc"><div></div><div></div><div></div></div>
+              <div class="pt"><h5>Çok satanlar</h5><i></i><i></i><i></i></div>
+              <div class="pc"><div></div><div></div><div></div></div>
+              <div class="pw">ÜCRETSİZ KARGO</div>
+            </div></div>
+          </div>
+          <div class="meta"><h3>Kıyı Mobilya</h3><ul class="tags"><li>E-Ticaret</li><li>Hız</li><li>SEO</li></ul></div>
+          <p>Ürün sayfaları için yapısal veri ve kategori mimarisi kurulmuş, hızlı açılan e-ticaret deneyimi.</p>
+        </article>
+
+        <article class="work rv">
+          <div class="shot">
+            <div class="bar"><i></i><i></i><i></i><span>parselemlak.com</span></div>
+            <div class="vp"><div class="pg" style="--p-bg:#0f1720;--p-ink:#eaf0f6;--p-ac:#4f8fd8">
+              <div class="pn"><span>PARSEL</span><b><i></i><i></i><i></i></b></div>
+              <div class="ph"><div><h4>Doğru ev, doğru semt.</h4><p>Filtrelenebilir ilan listesi, harita ve ilan başına ayrı arama dostu sayfalar.</p><span class="pb">İLANLAR</span></div><div class="pimg"></div></div>
+              <div class="pc"><div></div><div></div><div></div></div>
+              <div class="pt"><h5>Öne çıkan ilanlar</h5><i></i><i></i><i></i></div>
+              <div class="pc"><div></div><div></div><div></div></div>
+              <div class="pw">DANIŞMANA ULAŞIN</div>
+            </div></div>
+          </div>
+          <div class="meta"><h3>Parsel Emlak</h3><ul class="tags"><li>Web Uygulaması</li><li>Teknik SEO</li><li>Mobil</li></ul></div>
+          <p>Binlerce ilanı hızlı listeleyen, her ilanı arama sonuçlarında bulunabilir kılan ilan portalı kurgusu.</p>
+        </article>
+      </div>
+      <p class="works-note">Gösterilen çalışmalar konsept örneklerdir, gerçek müşteri projesi değildir.</p>
+    </div>
+  </section>
+
+  <section class="block" id="hizmetler">
+    <div class="wrap">
+      <div class="head rv">
+        <div>
+          <span class="eyebrow">Hizmetler</span>
+          <h2>Web’in her katmanı, tek ekipte</h2>
+        </div>
+        <p>Tasarımdan yayına, yayından büyümeye kadar siteniz için gereken her şeyi aynı çatı altında yürütüyoruz.</p>
+      </div>
+      <div class="svc rv">
+        <article class="cell"><span class="eyebrow">01</span><h3>Web tasarım</h3><p>Markanıza özel, sade ve prestijli arayüzler. Her ekran boyutunda aynı kalite.</p></article>
+        <article class="cell"><span class="eyebrow">02</span><h3>Kurumsal web siteleri</h3><p>Güven veren, kolay yönetilen ve hızlı açılan kurumsal siteler.</p></article>
+        <article class="cell"><span class="eyebrow">03</span><h3>E-ticaret</h3><p>Ürün sayfasından ödeme adımına, satışı kolaylaştıran mağaza deneyimi.</p></article>
+        <article class="cell"><span class="eyebrow">04</span><h3>SEO</h3><p>Teknik düzenleme, içerik yapısı ve anahtar kelime stratejisiyle arama sonuçlarında görünürlük.</p></article>
+        <article class="cell"><span class="eyebrow">05</span><h3>Hız ve performans</h3><p>Core Web Vitals odaklı optimizasyon. Hızlı site hem ziyaretçiyi hem arama motorunu memnun eder.</p></article>
+        <article class="cell"><span class="eyebrow">06</span><h3>Bakım ve destek</h3><p>Yayın sonrası güncelleme, yedekleme, güvenlik ve içerik desteği.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block seo" id="seo">
+    <div class="wrap seo-grid">
+      <div class="rv">
+        <span class="eyebrow">Arama motoru optimizasyonu</span>
+        <h2>Güzel site yetmez, bulunmalı.</h2>
+        <p class="t">Siteyi baştan SEO ile birlikte kuruyoruz. Yapı, başlıklar, hız ve içerik, aramada yükselmeniz için birlikte planlanır.</p>
+        <ul class="checks">
+          <li><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="10.5"/><path pathLength="1" d="M6 11.5 L9.6 15 L16 7.5"/></svg>Teknik SEO denetimi</li>
+          <li><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="10.5"/><path pathLength="1" d="M6 11.5 L9.6 15 L16 7.5"/></svg>Core Web Vitals ve hız</li>
+          <li><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="10.5"/><path pathLength="1" d="M6 11.5 L9.6 15 L16 7.5"/></svg>Yapısal veri (schema)</li>
+          <li><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="10.5"/><path pathLength="1" d="M6 11.5 L9.6 15 L16 7.5"/></svg>Site haritası ve robots</li>
+          <li><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="10.5"/><path pathLength="1" d="M6 11.5 L9.6 15 L16 7.5"/></svg>Anahtar kelime ve içerik planı</li>
+          <li><svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="10.5"/><path pathLength="1" d="M6 11.5 L9.6 15 L16 7.5"/></svg>Mobil uyumluluk</li>
+        </ul>
+      </div>
+      <div class="serp rv" aria-label="Arama sonucunda yükselen site örneği">
+        <div class="q"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="5"/><path d="M11 11 L15 15"/></svg><span class="typed">kurumsal web tasarım</span></div>
+        <div class="res you"><span class="rk">1</span><div><div class="u">sizinmarkaniz.com › web-tasarim</div><div class="t">Kurumsal Web Tasarım | Sizin Markanız</div><p class="d">Net başlık, hızlı sayfa, doğru yapısal veri. Aranan kelimeye en uygun cevap.</p></div></div>
+        <div class="res o2"><span class="rk">2</span><div><div class="u">ornek-site-a.com › hizmetler</div><div class="t">Web Tasarım Hizmetleri</div><p class="d">Genel bir hizmet sayfası. Başlık ve açıklama anahtar kelimeyle eşleşmiyor.</p></div></div>
+        <div class="res o2"><span class="rk">3</span><div><div class="u">ornek-site-b.com › web</div><div class="t">Web Sitesi Yaptırma</div><p class="d">Yavaş açılan, mobilde okunması zor bir sayfa.</p></div></div>
+        <div class="res o2"><span class="rk">4</span><div><div class="u">ornek-site-c.com</div><div class="t">Ajans Ana Sayfa</div><p class="d">Odağı dağınık, SEO yapısı eksik bir ana sayfa.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="surec">
+    <div class="wrap">
+      <div class="head rv">
+        <div>
+          <span class="eyebrow">Çalışma biçimi</span>
+          <h2>Dört adımda yayında</h2>
+        </div>
+        <p>Her projede aynı sıra izlenir. Her aşamada ne olduğunu ve sırada neyin olduğunu bilirsiniz.</p>
+      </div>
+      <div class="steps rv">
+        <div class="step"><div class="bar"></div><span class="eyebrow">Adım 1</span><h3>Keşif ve strateji</h3><p>Hedef, rakipler ve anahtar kelimeler birlikte belirlenir.</p></div>
+        <div class="step"><div class="bar"></div><span class="eyebrow">Adım 2</span><h3>Tasarım</h3><p>Sayfa yapısı ve arayüz, kodlamadan önce onayınıza sunulur.</p></div>
+        <div class="step"><div class="bar"></div><span class="eyebrow">Adım 3</span><h3>Geliştirme ve SEO</h3><p>Site yazılırken teknik SEO ve hız ayarları birlikte yapılır.</p></div>
+        <div class="step"><div class="bar"></div><span class="eyebrow">Adım 4</span><h3>Yayın ve destek</h3><p>Yayına çıkış, takip ve sürekli bakım.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="iletisim">
+    <div class="wrap contact">
+      <div class="rv">
+        <span class="eyebrow">İletişim</span>
+        <h2>Sitenizi birlikte kuralım.</h2>
+        <p>Markanızı ve ne istediğinizi kısaca yazın. Mesajınız WhatsApp üzerinden bize ulaşır, size dönüş yapıp ihtiyacınıza uygun planı çıkaralım.</p>
+        <div class="direct"><a href="tel:+905457633606">0 545 763 36 06</a></div>
+      </div>
+      <form id="contact-form" class="rv" novalidate>
+        <div class="field"><label for="f-name">Ad soyad</label><input id="f-name" name="name" type="text" autocomplete="name"></div>
+        <div class="field">
+          <label for="f-topic">Konu</label>
+          <select id="f-topic" name="topic">
+            <option>Yeni web sitesi</option>
+            <option>E-ticaret sitesi</option>
+            <option>Site yenileme</option>
+            <option>SEO ve görünürlük</option>
+            <option>Bakım ve destek</option>
+          </select>
+        </div>
+        <div class="field"><label for="f-msg">Mesajınız</label><textarea id="f-msg" name="message"></textarea></div>
+        <div><button class="btn solid" type="submit">WhatsApp ile gönder</button></div>
+        <div class="note" id="form-note" role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top">ATAÇ <span style="letter-spacing:.4em;font-size:11px;color:var(--mute)">GROUP</span></a>
+    <small>WEB TASARIM · SEO</small>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var hero = document.getElementById("hero");
+  hero.addEventListener("pointermove", function (e) {
+    var r = hero.getBoundingClientRect();
+    hero.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    hero.style.setProperty("--my", (e.clientY - r.top) + "px");
+  });
+  var form = document.getElementById("contact-form");
+  var note = document.getElementById("form-note");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = document.getElementById("f-name").value.trim();
+    var topic = document.getElementById("f-topic").value;
+    var msg = document.getElementById("f-msg").value.trim();
+    if (!name || !msg) {
+      note.textContent = "Ad soyad ve mesaj alanlarını doldurun.";
+      return;
+    }
+    var text = "Merhaba, ben " + name + ". Konu: " + topic + ". " + msg;
+    note.textContent = "WhatsApp açılıyor…";
+    window.open("https://wa.me/905457633606?text=" + encodeURIComponent(text), "_blank", "noopener");
+  });
+})();
+</script>
+
 </body>
 </html>
