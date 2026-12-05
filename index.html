@@ -16,7 +16,7 @@
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Manrope:wght@300;400;500&family=IBM+Plex+Mono:wght@300;400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Manrope:wght@300;400;500&family=IBM+Plex+Mono:wght@300;400&family=Cormorant+Garamond:wght@500;600&display=swap">
 <style>
 :root {
   --bg: #08080a;
@@ -347,37 +347,88 @@ html:not(.no-intro) .hero h1 .w:nth-child(5)>span{animation-delay:2.98s}
 .pane .badge{position:absolute;right:14px;bottom:14px;z-index:2;font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;background:rgba(8,8,10,.8);border:1px solid var(--line-strong);padding:6px 10px}
 
 
-/* --- önce / sonra --- */
-.ba{--p:32%;position:relative;height:clamp(320px,50vw,520px);border:1px solid var(--line-strong);overflow:hidden;user-select:none;touch-action:pan-y;background:#fff}
+/* --- önce / sonra (inşaat örneği) --- */
+.ba{--p:30%;--cw:1100;--ch:640;position:relative;border:1px solid var(--line-strong);overflow:hidden;user-select:none;touch-action:pan-y;background:#111;height:calc(var(--ch)*1px*.9)}
 .ba .lay{position:absolute;inset:0;overflow:hidden}
 .ba .after{clip-path:inset(0 0 0 var(--p))}
-.ba .tagl{position:absolute;top:14px;z-index:3;font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding:6px 10px;background:#000;color:#fff}
-.ba .tagl.l{left:14px}.ba .tagl.r{right:14px;background:#fff;color:#000}
+.ba .cv{width:calc(var(--cw)*1px);height:calc(var(--ch)*1px);transform-origin:0 0;transform:scale(var(--bs,.9));container-type:inline-size;position:relative;overflow:hidden}
+.ba .tagl{position:absolute;top:14px;z-index:3;font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:7px 12px;background:#000;color:#fff;border:1px solid #fff}
+.ba .tagl.l{left:14px}.ba .tagl.r{right:14px;background:#c8a96a;color:#0c0f14;border-color:#c8a96a}
 .ba .hd{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;z-index:4;box-shadow:0 0 0 1px rgba(0,0,0,.4);pointer-events:none}
-.ba .hd::after{content:"↔";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:20px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.ba .hd::after{content:"\2194";position:absolute;top:50%;left:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:22px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:5;margin:0}
 .ba input[type=range]:focus-visible+.hd::after{outline:2px solid #fff;outline-offset:3px}
-.old{font-family:"Times New Roman",serif;color:#000;background:#e8e8e8;padding:14px 18px;font-size:13px;line-height:1.3}
-.old .mq{background:#ff0;color:#c00;font-weight:bold;padding:3px;text-align:center;border:2px solid #c00;margin-bottom:8px}
-.old h5{margin:6px 0;font-size:28px;color:#00c;text-decoration:underline;text-align:center;font-family:"Comic Sans MS","Times New Roman",serif;font-weight:bold}
-.old .lk{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:6px 0}
-.old .lk a{color:#00e;text-decoration:underline}
-.old .bt{display:flex;gap:6px;justify-content:center;margin:8px 0}
-.old .bt span{background:#c0c0c0;border:2px outset #fff;padding:4px 12px;font-size:12px}
-.old .tx{columns:2;font-size:11px;color:#333}
-.old .ct{margin-top:8px;text-align:center;font-size:11px;color:#06c}
-.new{background:#08080a;color:#f4f4f2;font-family:var(--font-body)}
-.new .nv{display:flex;justify-content:space-between;align-items:center;padding:20px 28px;border-bottom:1px solid rgba(244,244,242,.16);font-family:var(--font-display);letter-spacing:.4em;font-size:14px}
-.new .nv i{display:flex;gap:14px}.new .nv i b{width:34px;height:2px;background:rgba(244,244,242,.4);display:block}
-.new .hr{padding:clamp(24px,5vw,60px) 28px;max-width:520px}
-.new .hr h5{margin:0 0 14px;font-family:var(--font-display);font-weight:200;font-size:clamp(26px,5vw,52px);line-height:1.05}
-.new .hr p{margin:0 0 20px;color:#9a9a96;font-size:14px;max-width:38ch}
-.new .hr span{display:inline-block;background:#f4f4f2;color:#08080a;padding:11px 22px;font-family:var(--font-mono);font-size:10px;letter-spacing:.24em}
-.new .cd{position:absolute;right:28px;bottom:28px;display:flex;gap:12px}
-.new .cd div{width:clamp(70px,13vw,150px);height:clamp(70px,13vw,150px);border:1px solid rgba(244,244,242,.4);background:linear-gradient(160deg,rgba(244,244,242,.14),transparent)}
+.balbl{display:flex;justify-content:space-between;margin-bottom:12px;font-family:var(--font-mono);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.balbl .r{color:#c8a96a}
 .ba-note{margin:18px 0 0;text-align:center;color:var(--mute);font-family:var(--font-mono);font-size:11px;letter-spacing:.14em}
+@media (max-width:700px){.ba{--cw:640;--ch:760}}
 
+/* ESKİ site */
+.old{background:#c9d3e0 repeating-linear-gradient(45deg,rgba(255,255,255,.25) 0 6px,transparent 6px 12px);color:#000;font-family:"Times New Roman",serif;font-size:14px;line-height:1.25}
+.old .ot{background:linear-gradient(#003399,#6699ff);border-bottom:3px ridge #fff;padding:10px 14px;text-align:center}
+.old .ot b{display:block;font-family:Impact,"Arial Black",sans-serif;font-size:34px;letter-spacing:1px;color:#ff0;text-shadow:3px 3px 0 #c00,5px 5px 0 #000;transform:skewX(-6deg)}
+.old .ot span{color:#fff;font-size:13px}
+.old .mq{background:#ffff66;color:#d00000;font-weight:bold;border-top:2px solid #d00;border-bottom:2px solid #d00;padding:4px;text-align:center;font-size:15px;white-space:nowrap;overflow:hidden}
+.old .bd{display:grid;grid-template-columns:170px 1fr 150px;gap:8px;padding:10px;height:calc(100% - 150px)}
+.old .sd a{display:block;background:linear-gradient(#e6e6e6,#a8a8a8);border:2px outset #fff;margin-bottom:5px;padding:5px 8px;color:#0000cc;font-weight:bold;text-decoration:underline;font-size:13px}
+.old .mn{background:#fff;border:3px double #003399;padding:8px 12px;overflow:hidden}
+.old .mn h4{margin:0 0 6px;color:#cc0000;font-family:"Comic Sans MS","Comic Sans",cursive;font-size:20px;text-decoration:underline}
+.old .mn p{margin:0 0 6px;font-size:13px;text-align:justify}
+.old .im{display:flex;gap:6px;margin:6px 0}
+.old .im div{flex:1;height:90px;background:#ddd;border:2px inset #999;display:grid;place-items:center;color:#888;font-size:11px;font-family:Arial,sans-serif;text-align:center}
+.old .im div::before{content:"✖";display:block;font-size:22px;color:#c00}
+.old .rt{font-size:12px;text-align:center}
+.old .rt .box{background:#ffcc00;border:2px dashed #c00;padding:6px;margin-bottom:6px;font-weight:bold}
+.old .rt .cnt{background:#000;color:#0f0;font-family:"Courier New",monospace;padding:4px;letter-spacing:2px}
+.old .ft{position:absolute;left:0;right:0;bottom:0;background:#003399;color:#fff;text-align:center;padding:5px;font-size:12px;border-top:3px ridge #fff}
+.old .bl{color:#f00;font-weight:bold;animation:blink 1s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+@container (max-width:700px){
+  .old .bd{grid-template-columns:1fr;height:auto}
+  .old .sd{display:flex;flex-wrap:wrap;gap:4px}.old .sd a{margin:0}
+  .old .rt{display:none}
+  .old{font-size:18px}.old .ot b{font-size:32px}.old .ot span{font-size:16px}.old .mq{font-size:18px}.old .sd a{font-size:17px;padding:6px 10px}.old .mn p,.old .mn li{font-size:17px}.old .mn h4{font-size:26px}.old .ft{font-size:15px}
+  .old .mn p:nth-of-type(2){display:none}
+  .old .im div{height:70px}
+}
 
+/* YENİ site */
+.new{--gold:#c8a96a;background:radial-gradient(900px 500px at 15% 40%,rgba(200,169,106,.10),transparent 60%),linear-gradient(180deg,#0b0e13,#10151d);color:#f2efe8;font-family:var(--font-body)}
+.new .tb{display:flex;justify-content:flex-end;gap:26px;padding:8px 44px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:#9b9a94;border-bottom:1px solid rgba(255,255,255,.07)}
+.new .nv{display:flex;align-items:center;justify-content:space-between;padding:22px 44px}
+.new .lg{display:flex;align-items:center;gap:14px;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:26px;letter-spacing:.22em}
+.new .lg i{width:38px;height:38px;border:1px solid var(--gold);display:grid;place-items:center;font-style:normal;color:var(--gold);font-size:22px}
+.new .nl{display:flex;gap:34px;font-family:var(--font-mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#b9b7b0}
+.new .nb{border:1px solid var(--gold);color:var(--gold);padding:11px 22px;font-family:var(--font-mono);font-size:11px;letter-spacing:.2em}
+.new .hh{position:absolute;left:0;right:0;top:118px;bottom:150px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);align-items:center}
+.new .art{height:100%;min-height:0;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding-left:40px}
+.new .art svg{height:100%;width:auto;max-height:100%}
+.new .tx{padding:0 60px 0 20px}
+.new .eb{font-family:var(--font-mono);font-size:12px;letter-spacing:.3em;color:var(--gold);margin-bottom:14px}
+.new .tx h5{margin:0 0 14px;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:56px;line-height:1.02;letter-spacing:-.005em}
+.new .tx h5 em{font-style:italic;color:var(--gold)}
+.new .tx p{margin:0 0 22px;color:#a9a8a1;font-size:15px;max-width:44ch}
+.new .btns{display:flex;gap:14px}
+.new .btns span{padding:13px 24px;font-family:var(--font-mono);font-size:11px;letter-spacing:.22em}
+.new .btns .g{background:var(--gold);color:#0b0e13}
+.new .btns .o{border:1px solid rgba(255,255,255,.35)}
+.new .st{position:absolute;left:44px;right:44px;bottom:22px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(200,169,106,.35)}
+.new .st div{padding:20px 0 0;border-right:1px solid rgba(255,255,255,.08);padding-left:24px}
+.new .st div:first-child{padding-left:0}.new .st div:last-child{border-right:0}
+.new .st b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:40px;color:var(--gold);line-height:1}
+.new .st span{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9b9a94}
+@container (max-width:700px){
+  .new .tb{padding:8px 24px;gap:14px;font-size:10px}
+  .new .nv{padding:16px 24px}.new .nl{display:none}.new .lg{font-size:21px}
+  .new .hh{grid-template-columns:1fr;top:104px;bottom:150px;align-content:start}
+  .new .art{display:none}
+  .new .tx{padding:34px 28px 0}
+  .new .tx h5{font-size:50px}
+  .new .tx p{font-size:18px}
+  .new .st{left:24px;right:24px;grid-template-columns:repeat(2,1fr);bottom:20px}
+  .new .st div{padding:12px 0 0;border-right:0}
+  .new .st b{font-size:36px}
+}
 /* --- teklif sihirbazı --- */
 .wiz{border:1px solid var(--line);background:rgba(244,244,242,.02);padding:34px;min-width:0}
 .wdots{display:flex;gap:8px;margin-bottom:28px}
@@ -548,16 +599,16 @@ html:not(.no-intro) .hero h1 .w:nth-child(5)>span{animation-delay:2.98s}
           <span class="eyebrow">Fark</span>
           <h2>Önce ve sonra</h2>
         </div>
-        <p>Çizgiyi sağa sola kaydırın. Aynı marka, eskimiş bir siteyle ve tasarımı baştan kurulmuş bir siteyle.</p>
+        <p>Çizgiyi sağa sola kaydırın. Bir inşaat firmasının eskimiş sitesi ile ATAÇ’ın baştan kurduğu kurumsal sitesi.</p>
       </div>
+      <div class="balbl"><span>Önce</span><span class="r">Sonra</span></div>
       <div class="ba rv" id="ba">
-        <div class="lay old"><div class="mq">*** HOŞGELDİNİZ!!! ŞİRKETİMİZE ÇOK HOŞGELDİNİZ!!! ***</div><h5>FİRMA ADI LTD. ŞTİ.</h5><div class="lk"><a>Anasayfa</a><a>Hakkımızda</a><a>Ürünler</a><a>Galeri</a><a>Ziyaretçi Defteri</a><a>İletişim</a></div><div class="bt"><span>TIKLAYIN</span><span>BURAYA TIKLAYIN</span><span>DAHA FAZLA</span></div><div class="tx">Firmamız yıllardır sektörde hizmet vermektedir. Müşteri memnuniyeti bizim için çok önemlidir. Firmamız yıllardır sektörde hizmet vermektedir. Müşteri memnuniyeti bizim için çok önemlidir. Firmamız yıllardır sektörde hizmet vermektedir.</div><div class="ct">Ziyaretçi sayısı: 000123 · En iyi 1024x768 çözünürlükte görüntülenir</div></div>
-        <div class="lay after new"><div class="nv"><span>MARKA</span><i><b></b><b></b><b></b></i></div><div class="hr"><h5>Hızlı, net ve aranan bir site.</h5><p>Doğru yapı, sade tasarım ve ziyaretçiyi harekete geçiren akış.</p><span>TEKLİF AL</span></div><div class="cd"><div></div><div></div></div></div>
-        <span class="tagl l">Önce</span><span class="tagl r">Sonra</span>
-        <input id="ba-r" type="range" min="2" max="98" value="32" aria-label="Önce ve sonra karşılaştırma çizgisi">
+        <div class="lay"><div class="cv old"><div class="ot"><b>KUZEY YAPI İNŞAAT</b><span>San. ve Tic. Ltd. Şti. - Kaliteli işçilik, uygun fiyat</span></div><div class="mq">*** HOŞGELDİNİZ *** KONUT - İŞYERİ - TADİLAT - HER TÜRLÜ İNŞAAT İŞİ YAPILIR *** ARAYIN ***</div><div class="bd"><div class="sd"><a>Anasayfa</a><a>Hakkımızda</a><a>Projelerimiz</a><a>Referanslar</a><a>Ziyaretçi Defteri</a><a>Linkler</a><a>İletişim</a></div><div class="mn"><h4>Firmamıza Hoşgeldiniz!</h4><p>Firmamız yıllardır inşaat sektöründe hizmet vermektedir. Müşteri memnuniyeti bizim için çok önemlidir. Her türlü inşaat ve tadilat işleriniz için bizi arayınız.</p><div class="im"><div>resim<br>yüklenemedi</div><div>resim<br>yüklenemedi</div><div>resim<br>yüklenemedi</div></div><h4 style="font-size:17px;margin-top:8px">Hizmetlerimiz:</h4><ul style="margin:0 0 6px 18px;padding:0;font-size:13px;list-style:square"><li>Konut ve apartman inşaatı</li><li>İş yeri ve fabrika inşaatı</li><li>Her türlü tadilat, boya, badana</li><li>Çatı, izolasyon, zemin kaplama</li></ul><p>Projelerimiz hakkında bilgi almak için <u style="color:#00c">buraya tıklayınız</u>. Sitemiz yapım aşamasındadır. <span class="bl">YENİ!</span></p><p style="font-size:12px;color:#333;border-top:1px dotted #666;padding-top:4px">Adres: Cumhuriyet Mah. 12. Sok. No:5 / SAKARYA &nbsp; Tel: 0 (xxx) xxx xx xx &nbsp; Fax: 0 (xxx) xxx xx xx &nbsp; GSM: 05xx xxx xx xx</p></div><div class="rt"><div class="box">İNDİRİM!!!<br>Bu ay tadilatta fırsat</div><div class="cnt">0004127</div><p>Ziyaretçi sayısı</p></div></div><div class="ft">Bu site 1024x768 çözünürlükte Internet Explorer ile en iyi görüntülenir · Copyright © 2006</div></div></div>
+        <div class="lay after"><div class="cv new"><div class="tb"><span>0 (xxx) xxx xx xx</span><span>TR · EN</span></div><div class="nv"><div class="lg"><i>K</i>KUZEY YAPI</div><div class="nl"><span>Projeler</span><span>Hizmetler</span><span>Kurumsal</span><span>İletişim</span></div><span class="nb">TEKLİF ALIN</span></div><div class="hh"><div class="art"><svg viewBox="0 0 420 520" fill="none" stroke="#c8a96a" stroke-width="1.4" aria-hidden="true"><defs><pattern id="w1" width="16" height="20" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="8" height="10" fill="rgba(200,169,106,.18)" stroke="none"/></pattern><pattern id="w2" width="48" height="60" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="8" height="10" fill="rgba(255,226,150,.85)" stroke="none"/><rect x="36" y="25" width="8" height="10" fill="rgba(255,226,150,.85)" stroke="none"/><rect x="20" y="45" width="8" height="10" fill="rgba(255,226,150,.85)" stroke="none"/></pattern></defs><path d="M0 500H420" stroke-width="2"/><rect x="40" y="240" width="90" height="260" fill="rgba(200,169,106,.05)"/><rect x="40" y="240" width="90" height="260" fill="url(#w1)" stroke="none"/><rect x="150" y="60" width="130" height="440" fill="rgba(200,169,106,.07)"/><rect x="150" y="60" width="130" height="440" fill="url(#w1)" stroke="none"/><rect x="150" y="60" width="130" height="440" fill="url(#w2)" stroke="none"/><path d="M150 60L215 20L280 60"/><path d="M215 20V0"/><rect x="300" y="180" width="80" height="320" fill="rgba(200,169,106,.05)"/><rect x="300" y="180" width="80" height="320" fill="url(#w1)" stroke="none"/><path d="M345 180V120H410M345 120L375 60M410 120V150M375 60H300M375 60V0" stroke-width="1.2"/><path d="M0 350H40M130 380H150M280 300H300" opacity=".5"/></svg></div><div class="tx"><div class="eb">İNŞAAT · TAAHHÜT · GAYRİMENKUL</div><h5>Geleceği bugünden <em>inşa</em> ediyoruz.</h5><p>Konuttan ticari yapıya, planlamadan anahtar teslime kadar her aşamada disiplinli, şeffaf ve zamanında teslim anlayışı.</p><div class="btns"><span class="g">PROJELERİ İNCELE</span><span class="o">BİZE ULAŞIN</span></div></div></div><div class="st"><div><b>25+</b><span>Yıllık tecrübe</span></div><div><b>140+</b><span>Tamamlanan proje</span></div><div><b>3.200</b><span>Teslim edilen konut</span></div><div><b>12</b><span>Aktif şantiye</span></div></div></div></div>
+        <input id="ba-r" type="range" min="2" max="98" value="30" aria-label="Önce ve sonra karşılaştırma çizgisi">
         <div class="hd" aria-hidden="true"></div>
       </div>
-      <p class="ba-note">Örnek tasarımdır, belirli bir firmayı göstermez.</p>
+      <p class="ba-note">Kurgusal bir inşaat firması örneğidir. Firma adı, rakamlar ve içerik örnektir.</p>
     </div>
   </section>
 
@@ -698,8 +749,10 @@ html:not(.no-intro) .hero h1 .w:nth-child(5)>span{animation-delay:2.98s}
     document.querySelectorAll(".pane").forEach(function(p){p.classList.toggle("on",p.getAttribute("data-p")===t.getAttribute("data-t"));});
     document.getElementById("demo-open").href=urls[t.getAttribute("data-t")];});});
   var ba=document.getElementById("ba"),br=document.getElementById("ba-r");
+  function fitBa(){if(!ba)return;var cs=getComputedStyle(ba);var cw=parseFloat(cs.getPropertyValue("--cw"))||1100,ch=parseFloat(cs.getPropertyValue("--ch"))||640;var k=ba.clientWidth/cw;ba.style.setProperty("--bs",k.toFixed(4));ba.style.height=(ch*k)+"px";}
+  fitBa();window.addEventListener("resize",fitBa);
   if(ba&&br){br.addEventListener("input",function(){ba.style.setProperty("--p",br.value+"%");});
-    var seen=false;new IntersectionObserver(function(en){if(en[0].isIntersecting&&!seen){seen=true;if(!matchMedia("(prefers-reduced-motion: reduce)").matches){var t0=null;(function step(t){if(!t0)t0=t;var k=Math.min((t-t0)/1400,1);var v=32+Math.sin(k*Math.PI*2)*22*(1-k);br.value=v;ba.style.setProperty("--p",v+"%");if(k<1)requestAnimationFrame(step);})(performance.now());}}},{threshold:.5}).observe(ba);}
+    var seen=false;new IntersectionObserver(function(en){if(en[0].isIntersecting&&!seen){seen=true;if(!matchMedia("(prefers-reduced-motion: reduce)").matches){var t0=null;(function step(t){if(!t0)t0=t;var k=Math.min((t-t0)/2600,1);var v=30+Math.sin(k*Math.PI*2)*50*(1-k);br.value=v;ba.style.setProperty("--p",v+"%");if(k<1)requestAnimationFrame(step);})(performance.now());}}},{threshold:.5}).observe(ba);}
   (function(){
     var w=document.getElementById("wiz");if(!w)return;
     var steps=[].slice.call(w.querySelectorAll(".wstep")),dots=[].slice.call(w.querySelectorAll(".wdots i"));
