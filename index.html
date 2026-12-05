@@ -249,6 +249,15 @@ footer .links{display:flex;gap:22px;flex-wrap:wrap}
 footer .links a{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 footer .links a:hover{color:var(--fg)}
 @media (max-width:520px){.stats{grid-template-columns:1fr}.stats div{border-right:0;border-bottom:1px solid var(--line)}.stats div:last-child{border-bottom:0}.nav .navcta{display:none}.contact form{padding:22px}}
+
+.vp.live{height:340px;background:#0b0b0b}
+.lvs{width:1280px;height:2700px;transform-origin:0 0;transform:scale(var(--s,.4));position:absolute;left:0;top:0}
+.lvs iframe{width:1280px;height:2700px;border:0;display:block;pointer-events:none;background:#fff;animation:lpeek 14s ease-in-out infinite}
+.work:hover .lvs iframe{animation:none;transform:translateY(-1500px);transition:transform 9s cubic-bezier(.45,0,.2,1)}
+@keyframes lpeek{0%,12%{transform:none}55%,70%{transform:translateY(-1100px)}100%{transform:none}}
+.visit{display:inline-block;margin-top:2px;font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid var(--line-strong);padding-bottom:3px}
+.work h3 a:hover{text-decoration:underline;text-underline-offset:6px}
+@media (max-width:520px){.vp.live{height:260px}}
 </style>
 </head>
 <body>
@@ -311,18 +320,12 @@ footer .links a:hover{color:var(--fg)}
       <div class="works">
         <article class="work rv">
           <div class="shot">
-            <div class="bar"><i></i><i></i><i></i><span>novamimarlik.com</span></div>
-            <div class="vp"><div class="pg" style="--p-bg:#ece6dc;--p-ink:#1d1b19;--p-ac:#b2573a">
-              <div class="pn"><span>NOVA</span><b><i></i><i></i><i></i></b></div>
-              <div class="ph"><div><h4>Mekânın sessiz dili.</h4><p>İç mimari ve uygulama projeleri, plandan teslime tek ekiple.</p><span class="pb">PROJELER</span></div><div class="pimg"></div></div>
-              <div class="pc"><div></div><div></div><div></div></div>
-              <div class="pt"><h5>Seçilmiş projeler</h5><i></i><i></i><i></i></div>
-              <div class="pc"><div></div><div></div><div></div></div>
-              <div class="pw">BİR PROJE BAŞLATIN</div>
-            </div></div>
+            <div class="bar"><i></i><i></i><i></i><span>akalayciotocekici.com</span></div>
+            <div class="vp live"><div class="lvs"><iframe src="https://akalayciotocekici.com/" title="DKL Oto Kurtarma sitesi önizlemesi" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></div>
           </div>
-          <div class="meta"><h3>Nova Mimarlık</h3><ul class="tags"><li>Kurumsal</li><li>Web Tasarım</li><li>SEO</li></ul></div>
-          <p>Portföy odaklı, görsel ağırlıklı kurumsal site. Proje sayfaları arama sonuçlarında ayrı ayrı bulunacak şekilde kurgulandı.</p>
+          <div class="meta"><h3><a href="https://akalayciotocekici.com/" target="_blank" rel="noopener">DKL Oto Kurtarma</a></h3><ul class="tags"><li>Canlı site</li><li>Yerel SEO</li><li>Mobil</li></ul></div>
+          <p>Muğla ve Konya için hazırlanan kayar kasalı çekici sitesi, ilçe bazlı sayfalarla. Gerçek müşteri projesi, canlı yayında.</p>
+          <a class="visit" href="https://akalayciotocekici.com/" target="_blank" rel="noopener">Siteyi aç ↗</a>
         </article>
 
         <article class="work rv">
@@ -373,7 +376,7 @@ footer .links a:hover{color:var(--fg)}
           <p>Binlerce ilanı hızlı listeleyen, her ilanı arama sonuçlarında bulunabilir kılan ilan portalı kurgusu.</p>
         </article>
       </div>
-      <p class="works-note">Gösterilen çalışmalar konsept örneklerdir, gerçek müşteri projesi değildir.</p>
+      <p class="works-note">DKL Oto Kurtarma gerçek ve yayında olan bir projedir. Diğer üç çalışma konsept örnektir, gerçek müşteri projesi değildir.</p>
     </div>
   </section>
 
@@ -484,6 +487,8 @@ footer .links a:hover{color:var(--fg)}
     hero.style.setProperty("--mx", (e.clientX - r.left) + "px");
     hero.style.setProperty("--my", (e.clientY - r.top) + "px");
   });
+  function fit(){var v=document.querySelector(".vp.live");if(v)v.style.setProperty("--s",(v.clientWidth/1280).toFixed(4));}
+  fit();window.addEventListener("resize",fit);
   var form = document.getElementById("contact-form");
   var note = document.getElementById("form-note");
   form.addEventListener("submit", function (e) {
