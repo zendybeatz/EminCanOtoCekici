@@ -377,6 +377,25 @@ html:not(.no-intro) .hero h1 .w:nth-child(5)>span{animation-delay:2.98s}
 .new .cd div{width:clamp(70px,13vw,150px);height:clamp(70px,13vw,150px);border:1px solid rgba(244,244,242,.4);background:linear-gradient(160deg,rgba(244,244,242,.14),transparent)}
 .ba-note{margin:18px 0 0;text-align:center;color:var(--mute);font-family:var(--font-mono);font-size:11px;letter-spacing:.14em}
 
+
+/* --- teklif sihirbazı --- */
+.wiz{border:1px solid var(--line);background:rgba(244,244,242,.02);padding:34px;min-width:0}
+.wdots{display:flex;gap:8px;margin-bottom:28px}
+.wdots i{flex:1;height:2px;background:var(--line);transition:background .4s}
+.wdots i.on{background:var(--fg)}
+.wstep{display:none}.wstep.on{display:block;animation:wfade .45s ease}
+@keyframes wfade{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.wstep h3{font-size:clamp(22px,3vw,30px);font-weight:300;margin-bottom:18px;letter-spacing:.02em}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;color:var(--fg);background:transparent;border:1px solid var(--line-strong);padding:11px 16px;cursor:pointer;transition:background .25s,color .25s}
+.chip:hover{background:rgba(244,244,242,.1)}
+.chip[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.wnav{display:flex;gap:12px;align-items:center;margin-top:28px;flex-wrap:wrap}
+.wnav .btn[hidden]{display:none}
+.wiz .note{margin-top:14px}
+.wstep input,.wstep textarea{margin-top:6px}
+@media (max-width:520px){.wiz{padding:22px}}
+
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "name": "Ataç Group", "description": "Web tasarım, kurumsal web siteleri, e-ticaret ve SEO hizmetleri veren web tasarım ajansı.", "telephone": "+905457633606", "areaServed": "TR", "image": "https://sakaryalicekici.com/img/og.png"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Bir web sitesi ne kadar sürede hazırlanır?", "acceptedAnswer": {"@type": "Answer", "text": "Süre, sayfa sayısına ve istenen özelliklere göre değişir. İlk görüşmeden sonra size net bir takvim veriyoruz."}}, {"@type": "Question", "name": "Fiyatı neye göre belirliyorsunuz?", "acceptedAnswer": {"@type": "Answer", "text": "Sayfa sayısı, istenen özellikler ve SEO kapsamına göre. Önce ihtiyacınızı dinliyor, ardından yazılı bir teklif sunuyoruz."}}, {"@type": "Question", "name": "Google'da ilk sırada çıkmayı garanti ediyor musunuz?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Arama sonuçlarını arama motorları belirler ve kimse sıralama garantisi veremez. Biz teknik yapıyı, hızı ve içeriği doğru kurarak görünürlük şansınızı artırırız."}}, {"@type": "Question", "name": "Yayına çıktıktan sonra destek veriyor musunuz?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Güncelleme, yedekleme, güvenlik ve içerik desteği için bakım hizmetimiz var."}}, {"@type": "Question", "name": "Mevcut sitemi yenileyebilir misiniz?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Mevcut sitenizi inceler, yenilemeye değer yanları korur ve tasarımı ile yapıyı güncelleriz."}}, {"@type": "Question", "name": "Alan adı ve barındırma konusunda yardımcı oluyor musunuz?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, projenize uygun alan adı ve barındırma seçeneklerinde sizi yönlendiriyoruz."}}]}]}</script>
 </head>
@@ -623,25 +642,18 @@ html:not(.no-intro) .hero h1 .w:nth-child(5)>span{animation-delay:2.98s}
       <div class="rv">
         <span class="eyebrow">İletişim</span>
         <h2>Sitenizi birlikte kuralım.</h2>
-        <p>Markanızı ve ne istediğinizi kısaca yazın. Mesajınız WhatsApp üzerinden bize ulaşır, size dönüş yapıp ihtiyacınıza uygun planı çıkaralım.</p>
+        <p>Dört kısa soruyu yanıtlayın. Seçimleriniz hazır bir mesaj olarak WhatsApp’ta bize ulaşır, size dönüş yapıp ihtiyacınıza uygun planı çıkaralım.</p>
         <div class="direct"><a href="tel:+905457633606">0 545 763 36 06</a></div>
       </div>
-      <form id="contact-form" class="rv" novalidate>
-        <div class="field"><label for="f-name">Ad soyad</label><input id="f-name" name="name" type="text" autocomplete="name"></div>
-        <div class="field">
-          <label for="f-topic">Konu</label>
-          <select id="f-topic" name="topic">
-            <option>Yeni web sitesi</option>
-            <option>E-ticaret sitesi</option>
-            <option>Site yenileme</option>
-            <option>SEO ve görünürlük</option>
-            <option>Bakım ve destek</option>
-          </select>
-        </div>
-        <div class="field"><label for="f-msg">Mesajınız</label><textarea id="f-msg" name="message"></textarea></div>
-        <div><button class="btn solid" type="submit">WhatsApp ile gönder</button></div>
+      <div class="wiz rv" id="wiz">
+        <div class="wdots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+        <div class="wstep on" data-s="0"><h3>İşletmeniz hangi alanda?</h3><div class="chips" data-k="sektor" data-mode="one"><button type="button" class="chip" aria-pressed="false">Çekici / Oto kurtarma</button><button type="button" class="chip" aria-pressed="false">Sigorta</button><button type="button" class="chip" aria-pressed="false">Sağlık / Klinik</button><button type="button" class="chip" aria-pressed="false">Restoran / Kafe</button><button type="button" class="chip" aria-pressed="false">Turizm / Konaklama</button><button type="button" class="chip" aria-pressed="false">Hukuk / Muhasebe</button><button type="button" class="chip" aria-pressed="false">Diğer</button></div></div>
+        <div class="wstep" data-s="1"><h3>Ne istiyorsunuz?</h3><div class="chips" data-k="istek" data-mode="many"><button type="button" class="chip" aria-pressed="false">Yeni web sitesi</button><button type="button" class="chip" aria-pressed="false">Site yenileme</button><button type="button" class="chip" aria-pressed="false">E-ticaret</button><button type="button" class="chip" aria-pressed="false">SEO</button><button type="button" class="chip" aria-pressed="false">Bakım ve destek</button></div></div>
+        <div class="wstep" data-s="2"><h3>Kaç sayfa düşünüyorsunuz?</h3><div class="chips" data-k="sayfa" data-mode="one"><button type="button" class="chip" aria-pressed="false">1-5 sayfa</button><button type="button" class="chip" aria-pressed="false">6-15 sayfa</button><button type="button" class="chip" aria-pressed="false">15+ sayfa</button><button type="button" class="chip" aria-pressed="false">Bilmiyorum</button></div></div>
+        <div class="wstep" data-s="3"><h3>Size nasıl hitap edelim?</h3><div class="field"><label for="w-name">Ad soyad</label><input id="w-name" type="text" autocomplete="name"></div><div class="field" style="margin-top:20px"><label for="w-msg">Eklemek istediğiniz (isteğe bağlı)</label><textarea id="w-msg" rows="3"></textarea></div></div>
+        <div class="wnav"><button type="button" class="btn" id="w-back" hidden>Geri</button><button type="button" class="btn solid" id="w-next">İleri</button></div>
         <div class="note" id="form-note" role="status"></div>
-      </form>
+      </div>
     </div>
   </section>
 </main>
@@ -688,21 +700,27 @@ html:not(.no-intro) .hero h1 .w:nth-child(5)>span{animation-delay:2.98s}
   var ba=document.getElementById("ba"),br=document.getElementById("ba-r");
   if(ba&&br){br.addEventListener("input",function(){ba.style.setProperty("--p",br.value+"%");});
     var seen=false;new IntersectionObserver(function(en){if(en[0].isIntersecting&&!seen){seen=true;if(!matchMedia("(prefers-reduced-motion: reduce)").matches){var t0=null;(function step(t){if(!t0)t0=t;var k=Math.min((t-t0)/1400,1);var v=50+Math.sin(k*Math.PI*2)*22*(1-k);br.value=v;ba.style.setProperty("--p",v+"%");if(k<1)requestAnimationFrame(step);})(performance.now());}}},{threshold:.5}).observe(ba);}
-  var form = document.getElementById("contact-form");
-  var note = document.getElementById("form-note");
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var name = document.getElementById("f-name").value.trim();
-    var topic = document.getElementById("f-topic").value;
-    var msg = document.getElementById("f-msg").value.trim();
-    if (!name || !msg) {
-      note.textContent = "Ad soyad ve mesaj alanlarını doldurun.";
-      return;
-    }
-    var text = "Merhaba, ben " + name + ". Konu: " + topic + ". " + msg;
-    note.textContent = "WhatsApp açılıyor…";
-    window.open("https://wa.me/905457633606?text=" + encodeURIComponent(text), "_blank", "noopener");
-  });
+  (function(){
+    var w=document.getElementById("wiz");if(!w)return;
+    var steps=[].slice.call(w.querySelectorAll(".wstep")),dots=[].slice.call(w.querySelectorAll(".wdots i"));
+    var next=document.getElementById("w-next"),back=document.getElementById("w-back"),note=document.getElementById("form-note");
+    var cur=0,data={sektor:[],istek:[],sayfa:[]};
+    w.querySelectorAll(".chips").forEach(function(g){var k=g.getAttribute("data-k"),one=g.getAttribute("data-mode")==="one";
+      g.querySelectorAll(".chip").forEach(function(c){c.addEventListener("click",function(){
+        if(one){g.querySelectorAll(".chip").forEach(function(o){o.setAttribute("aria-pressed","false");});c.setAttribute("aria-pressed","true");data[k]=[c.textContent];}
+        else{var on=c.getAttribute("aria-pressed")!=="true";c.setAttribute("aria-pressed",on);data[k]=[].slice.call(g.querySelectorAll('.chip[aria-pressed="true"]')).map(function(x){return x.textContent;});}
+        note.textContent="";});});});
+    function show(i){cur=i;steps.forEach(function(s,j){s.classList.toggle("on",j===i);});dots.forEach(function(d,j){d.classList.toggle("on",j<=i);});
+      back.hidden=i===0;next.textContent=i===steps.length-1?"WhatsApp ile gönder":"İleri";}
+    back.addEventListener("click",function(){if(cur>0)show(cur-1);});
+    next.addEventListener("click",function(){
+      if(cur<3){if(!data[["sektor","istek","sayfa"][cur]].length){note.textContent="Devam etmek için bir seçim yapın.";return;}note.textContent="";show(cur+1);return;}
+      var name=document.getElementById("w-name").value.trim(),msg=document.getElementById("w-msg").value.trim();
+      if(!name){note.textContent="Ad soyad alanını doldurun.";return;}
+      var text="Merhaba, ben "+name+". Alan: "+data.sektor.join(", ")+". İstediğim: "+data.istek.join(", ")+". Sayfa sayısı: "+data.sayfa.join(", ")+"."+(msg?" Not: "+msg:"");
+      note.textContent="WhatsApp açılıyor…";
+      window.open("https://wa.me/905457633606?text="+encodeURIComponent(text),"_blank","noopener");});
+  })();
 })();
 </script>
 
