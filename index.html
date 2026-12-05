@@ -258,6 +258,12 @@ footer .links a:hover{color:var(--fg)}
 .visit{display:inline-block;margin-top:2px;font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid var(--line-strong);padding-bottom:3px}
 .work h3 a:hover{text-decoration:underline;text-underline-offset:6px}
 @media (max-width:520px){.vp.live{height:260px}}
+
+.vp.imgvp{height:340px;background:#0b0b1a}
+.imgvp img{display:block;width:100%;height:auto;animation:ipeek 14s ease-in-out infinite}
+.work:hover .imgvp img{animation:none;transform:translateY(-62%);transition:transform 9s cubic-bezier(.45,0,.2,1)}
+@keyframes ipeek{0%,12%{transform:none}55%,70%{transform:translateY(-45%)}100%{transform:none}}
+@media (max-width:520px){.vp.imgvp{height:260px}}
 </style>
 </head>
 <body>
@@ -330,18 +336,11 @@ footer .links a:hover{color:var(--fg)}
 
         <article class="work rv">
           <div class="shot">
-            <div class="bar"><i></i><i></i><i></i><span>lumenklinik.com</span></div>
-            <div class="vp"><div class="pg" style="--p-bg:#e8f0f0;--p-ink:#12292d;--p-ac:#1f7f86">
-              <div class="pn"><span>LUMEN</span><b><i></i><i></i><i></i></b></div>
-              <div class="ph"><div><h4>Randevu, tek adımda.</h4><p>Uzman kadro, net bilgi ve kolay erişim. Muayene saatleri ve tedaviler tek sayfada.</p><span class="pb">RANDEVU AL</span></div><div class="pimg"></div></div>
-              <div class="pc"><div></div><div></div><div></div></div>
-              <div class="pt"><h5>Tedaviler</h5><i></i><i></i><i></i></div>
-              <div class="pc"><div></div><div></div><div></div></div>
-              <div class="pw">ÜCRETSİZ ÖN GÖRÜŞME</div>
-            </div></div>
+            <div class="bar"><i></i><i></i><i></i><span>sadecesigorta.com</span></div>
+            <div class="vp imgvp"><img src="img/sadecesigorta.jpg" width="900" height="2250" alt="SadeceSigorta sitesi ana sayfa görüntüsü" loading="lazy"></div>
           </div>
-          <div class="meta"><h3>Lumen Klinik</h3><ul class="tags"><li>Sağlık</li><li>Yerel SEO</li><li>UI / UX</li></ul></div>
-          <p>Randevu dönüşümüne odaklanan, yerel aramalarda öne çıkacak şekilde yapılandırılmış klinik sitesi.</p>
+          <div class="meta"><h3>SadeceSigorta</h3><ul class="tags"><li>Sigorta</li><li>Teklif formu</li><li>Mobil</li></ul></div>
+          <p>Sigorta teklif toplama sitesi: branşa göre ayrı sayfalar, teklif formu ve WhatsApp yönlendirmesi.</p>
         </article>
 
         <article class="work rv">
@@ -376,7 +375,7 @@ footer .links a:hover{color:var(--fg)}
           <p>Binlerce ilanı hızlı listeleyen, her ilanı arama sonuçlarında bulunabilir kılan ilan portalı kurgusu.</p>
         </article>
       </div>
-      <p class="works-note">DKL Oto Kurtarma gerçek ve yayında olan bir projedir. Diğer üç çalışma konsept örnektir, gerçek müşteri projesi değildir.</p>
+      <p class="works-note">DKL Oto Kurtarma canlı yayındaki gerçek bir projedir, SadeceSigorta kartı ekran görüntüsüdür. Diğer iki çalışma konsept örnektir, gerçek müşteri projesi değildir.</p>
     </div>
   </section>
 
