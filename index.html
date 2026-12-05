@@ -348,7 +348,7 @@ html:not(.no-intro) .hero h1 .w:nth-child(5)>span{animation-delay:2.98s}
 
 
 /* --- önce / sonra --- */
-.ba{--p:50%;position:relative;height:clamp(320px,50vw,520px);border:1px solid var(--line-strong);overflow:hidden;user-select:none;touch-action:pan-y;background:#fff}
+.ba{--p:32%;position:relative;height:clamp(320px,50vw,520px);border:1px solid var(--line-strong);overflow:hidden;user-select:none;touch-action:pan-y;background:#fff}
 .ba .lay{position:absolute;inset:0;overflow:hidden}
 .ba .after{clip-path:inset(0 0 0 var(--p))}
 .ba .tagl{position:absolute;top:14px;z-index:3;font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding:6px 10px;background:#000;color:#fff}
@@ -554,7 +554,7 @@ html:not(.no-intro) .hero h1 .w:nth-child(5)>span{animation-delay:2.98s}
         <div class="lay old"><div class="mq">*** HOŞGELDİNİZ!!! ŞİRKETİMİZE ÇOK HOŞGELDİNİZ!!! ***</div><h5>FİRMA ADI LTD. ŞTİ.</h5><div class="lk"><a>Anasayfa</a><a>Hakkımızda</a><a>Ürünler</a><a>Galeri</a><a>Ziyaretçi Defteri</a><a>İletişim</a></div><div class="bt"><span>TIKLAYIN</span><span>BURAYA TIKLAYIN</span><span>DAHA FAZLA</span></div><div class="tx">Firmamız yıllardır sektörde hizmet vermektedir. Müşteri memnuniyeti bizim için çok önemlidir. Firmamız yıllardır sektörde hizmet vermektedir. Müşteri memnuniyeti bizim için çok önemlidir. Firmamız yıllardır sektörde hizmet vermektedir.</div><div class="ct">Ziyaretçi sayısı: 000123 · En iyi 1024x768 çözünürlükte görüntülenir</div></div>
         <div class="lay after new"><div class="nv"><span>MARKA</span><i><b></b><b></b><b></b></i></div><div class="hr"><h5>Hızlı, net ve aranan bir site.</h5><p>Doğru yapı, sade tasarım ve ziyaretçiyi harekete geçiren akış.</p><span>TEKLİF AL</span></div><div class="cd"><div></div><div></div></div></div>
         <span class="tagl l">Önce</span><span class="tagl r">Sonra</span>
-        <input id="ba-r" type="range" min="2" max="98" value="50" aria-label="Önce ve sonra karşılaştırma çizgisi">
+        <input id="ba-r" type="range" min="2" max="98" value="32" aria-label="Önce ve sonra karşılaştırma çizgisi">
         <div class="hd" aria-hidden="true"></div>
       </div>
       <p class="ba-note">Örnek tasarımdır, belirli bir firmayı göstermez.</p>
@@ -699,7 +699,7 @@ html:not(.no-intro) .hero h1 .w:nth-child(5)>span{animation-delay:2.98s}
     document.getElementById("demo-open").href=urls[t.getAttribute("data-t")];});});
   var ba=document.getElementById("ba"),br=document.getElementById("ba-r");
   if(ba&&br){br.addEventListener("input",function(){ba.style.setProperty("--p",br.value+"%");});
-    var seen=false;new IntersectionObserver(function(en){if(en[0].isIntersecting&&!seen){seen=true;if(!matchMedia("(prefers-reduced-motion: reduce)").matches){var t0=null;(function step(t){if(!t0)t0=t;var k=Math.min((t-t0)/1400,1);var v=50+Math.sin(k*Math.PI*2)*22*(1-k);br.value=v;ba.style.setProperty("--p",v+"%");if(k<1)requestAnimationFrame(step);})(performance.now());}}},{threshold:.5}).observe(ba);}
+    var seen=false;new IntersectionObserver(function(en){if(en[0].isIntersecting&&!seen){seen=true;if(!matchMedia("(prefers-reduced-motion: reduce)").matches){var t0=null;(function step(t){if(!t0)t0=t;var k=Math.min((t-t0)/1400,1);var v=32+Math.sin(k*Math.PI*2)*22*(1-k);br.value=v;ba.style.setProperty("--p",v+"%");if(k<1)requestAnimationFrame(step);})(performance.now());}}},{threshold:.5}).observe(ba);}
   (function(){
     var w=document.getElementById("wiz");if(!w)return;
     var steps=[].slice.call(w.querySelectorAll(".wstep")),dots=[].slice.call(w.querySelectorAll(".wdots i"));
