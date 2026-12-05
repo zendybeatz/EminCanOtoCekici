@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<script>try{if(sessionStorage.getItem("atac-intro")||location.hash||matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("no-intro")}else{sessionStorage.setItem("atac-intro","1")}}catch(e){document.documentElement.classList.add("no-intro")}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ataç Group | Web Tasarım ve SEO Ajansı</title>
 <meta name="description" content="Ataç Group: premium web tasarım, kurumsal web siteleri, e-ticaret ve SEO. Sakarya merkezli web tasarım ajansı.">
@@ -306,10 +307,28 @@ main{counter-reset:sec}
 .qa[open] summary::after{transform:rotate(45deg);color:var(--fg)}
 .qa p{margin:0;padding:0 0 26px;max-width:70ch;color:var(--mute)}
 .qa summary:hover{color:#fff}
+
+/* --- açılış animasyonu --- */
+.intro{position:fixed;inset:0;z-index:100;background:#08080a;display:grid;place-items:center;align-content:center;gap:26px;animation:introOut .9s cubic-bezier(.7,0,.2,1) 2.3s forwards}
+.intro svg{width:min(34vw,150px);height:auto;overflow:visible}
+.intro svg path{fill:none;stroke:#f4f4f2;stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.5s cubic-bezier(.6,.05,.25,1) .2s forwards}
+.intro svg path:nth-child(2){animation-delay:.45s}.intro svg path:nth-child(3){animation-delay:.7s}
+.intro b{font-family:var(--font-display);font-weight:200;letter-spacing:.7em;margin-right:-.7em;font-size:15px;color:#f4f4f2;opacity:0;animation:iin .8s ease 1.2s forwards}
+@keyframes iin{to{opacity:1}}
+@keyframes introOut{to{transform:translateY(-100%);visibility:hidden}}
+.no-intro .intro{display:none}
+html:not(.no-intro) .hero .mark path{animation-delay:2.4s}
+html:not(.no-intro) .hero h1 .w:nth-child(1)>span{animation-delay:2.5s}
+html:not(.no-intro) .hero h1 .w:nth-child(2)>span{animation-delay:2.62s}
+html:not(.no-intro) .hero h1 .w:nth-child(3)>span{animation-delay:2.74s}
+html:not(.no-intro) .hero h1 .w:nth-child(4)>span{animation-delay:2.86s}
+html:not(.no-intro) .hero h1 .w:nth-child(5)>span{animation-delay:2.98s}
+
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "name": "Ataç Group", "description": "Web tasarım, kurumsal web siteleri, e-ticaret ve SEO hizmetleri veren web tasarım ajansı.", "telephone": "+905457633606", "areaServed": "TR", "image": "https://sakaryalicekici.com/img/og.png"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Bir web sitesi ne kadar sürede hazırlanır?", "acceptedAnswer": {"@type": "Answer", "text": "Süre, sayfa sayısına ve istenen özelliklere göre değişir. İlk görüşmeden sonra size net bir takvim veriyoruz."}}, {"@type": "Question", "name": "Fiyatı neye göre belirliyorsunuz?", "acceptedAnswer": {"@type": "Answer", "text": "Sayfa sayısı, istenen özellikler ve SEO kapsamına göre. Önce ihtiyacınızı dinliyor, ardından yazılı bir teklif sunuyoruz."}}, {"@type": "Question", "name": "Google'da ilk sırada çıkmayı garanti ediyor musunuz?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Arama sonuçlarını arama motorları belirler ve kimse sıralama garantisi veremez. Biz teknik yapıyı, hızı ve içeriği doğru kurarak görünürlük şansınızı artırırız."}}, {"@type": "Question", "name": "Yayına çıktıktan sonra destek veriyor musunuz?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Güncelleme, yedekleme, güvenlik ve içerik desteği için bakım hizmetimiz var."}}, {"@type": "Question", "name": "Mevcut sitemi yenileyebilir misiniz?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Mevcut sitenizi inceler, yenilemeye değer yanları korur ve tasarımı ile yapıyı güncelleriz."}}, {"@type": "Question", "name": "Alan adı ve barındırma konusunda yardımcı oluyor musunuz?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, projenize uygun alan adı ve barındırma seçeneklerinde sizi yönlendiriyoruz."}}]}]}</script>
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true"><svg viewBox="470 340 380 350"><path pathLength="1" d="M641 363 L490 668 L550 668 L665 428"/><path pathLength="1" d="M641 363 L665 418 L757 583"/><path pathLength="1" d="M632 595 L752 595 L790 665 L832 665"/></svg><b>ATAÇ</b></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
 <div class="spot" id="spot" aria-hidden="true"></div>
 
@@ -560,6 +579,7 @@ main{counter-reset:sec}
       w.addEventListener("pointermove",function(e){var r=sh.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;sh.style.transform="translateY(-8px) rotateY("+(x*6)+"deg) rotateX("+(-y*5)+"deg)";});
       w.addEventListener("pointerleave",function(){sh.style.transform="";});});
   }
+  setTimeout(function(){var i=document.getElementById("intro");if(i)i.remove();},3600);
   var form = document.getElementById("contact-form");
   var note = document.getElementById("form-note");
   form.addEventListener("submit", function (e) {
