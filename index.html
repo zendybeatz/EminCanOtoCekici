@@ -346,6 +346,37 @@ html:not(.no-intro) .hero h1 .w:nth-child(5)>span{animation-delay:2.98s}
 @keyframes dscrollp{0%,6%{transform:none}100%{transform:translateY(-60%)}}
 .pane .badge{position:absolute;right:14px;bottom:14px;z-index:2;font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;background:rgba(8,8,10,.8);border:1px solid var(--line-strong);padding:6px 10px}
 
+
+/* --- önce / sonra --- */
+.ba{--p:50%;position:relative;height:clamp(320px,50vw,520px);border:1px solid var(--line-strong);overflow:hidden;user-select:none;touch-action:pan-y;background:#fff}
+.ba .lay{position:absolute;inset:0;overflow:hidden}
+.ba .after{clip-path:inset(0 0 0 var(--p))}
+.ba .tagl{position:absolute;top:14px;z-index:3;font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding:6px 10px;background:#000;color:#fff}
+.ba .tagl.l{left:14px}.ba .tagl.r{right:14px;background:#fff;color:#000}
+.ba .hd{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;z-index:4;box-shadow:0 0 0 1px rgba(0,0,0,.4);pointer-events:none}
+.ba .hd::after{content:"↔";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:20px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:5;margin:0}
+.ba input[type=range]:focus-visible+.hd::after{outline:2px solid #fff;outline-offset:3px}
+.old{font-family:"Times New Roman",serif;color:#000;background:#e8e8e8;padding:14px 18px;font-size:13px;line-height:1.3}
+.old .mq{background:#ff0;color:#c00;font-weight:bold;padding:3px;text-align:center;border:2px solid #c00;margin-bottom:8px}
+.old h5{margin:6px 0;font-size:28px;color:#00c;text-decoration:underline;text-align:center;font-family:"Comic Sans MS","Times New Roman",serif;font-weight:bold}
+.old .lk{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:6px 0}
+.old .lk a{color:#00e;text-decoration:underline}
+.old .bt{display:flex;gap:6px;justify-content:center;margin:8px 0}
+.old .bt span{background:#c0c0c0;border:2px outset #fff;padding:4px 12px;font-size:12px}
+.old .tx{columns:2;font-size:11px;color:#333}
+.old .ct{margin-top:8px;text-align:center;font-size:11px;color:#06c}
+.new{background:#08080a;color:#f4f4f2;font-family:var(--font-body)}
+.new .nv{display:flex;justify-content:space-between;align-items:center;padding:20px 28px;border-bottom:1px solid rgba(244,244,242,.16);font-family:var(--font-display);letter-spacing:.4em;font-size:14px}
+.new .nv i{display:flex;gap:14px}.new .nv i b{width:34px;height:2px;background:rgba(244,244,242,.4);display:block}
+.new .hr{padding:clamp(24px,5vw,60px) 28px;max-width:520px}
+.new .hr h5{margin:0 0 14px;font-family:var(--font-display);font-weight:200;font-size:clamp(26px,5vw,52px);line-height:1.05}
+.new .hr p{margin:0 0 20px;color:#9a9a96;font-size:14px;max-width:38ch}
+.new .hr span{display:inline-block;background:#f4f4f2;color:#08080a;padding:11px 22px;font-family:var(--font-mono);font-size:10px;letter-spacing:.24em}
+.new .cd{position:absolute;right:28px;bottom:28px;display:flex;gap:12px}
+.new .cd div{width:clamp(70px,13vw,150px);height:clamp(70px,13vw,150px);border:1px solid rgba(244,244,242,.4);background:linear-gradient(160deg,rgba(244,244,242,.14),transparent)}
+.ba-note{margin:18px 0 0;text-align:center;color:var(--mute);font-family:var(--font-mono);font-size:11px;letter-spacing:.14em}
+
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "name": "Ataç Group", "description": "Web tasarım, kurumsal web siteleri, e-ticaret ve SEO hizmetleri veren web tasarım ajansı.", "telephone": "+905457633606", "areaServed": "TR", "image": "https://sakaryalicekici.com/img/og.png"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Bir web sitesi ne kadar sürede hazırlanır?", "acceptedAnswer": {"@type": "Answer", "text": "Süre, sayfa sayısına ve istenen özelliklere göre değişir. İlk görüşmeden sonra size net bir takvim veriyoruz."}}, {"@type": "Question", "name": "Fiyatı neye göre belirliyorsunuz?", "acceptedAnswer": {"@type": "Answer", "text": "Sayfa sayısı, istenen özellikler ve SEO kapsamına göre. Önce ihtiyacınızı dinliyor, ardından yazılı bir teklif sunuyoruz."}}, {"@type": "Question", "name": "Google'da ilk sırada çıkmayı garanti ediyor musunuz?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Arama sonuçlarını arama motorları belirler ve kimse sıralama garantisi veremez. Biz teknik yapıyı, hızı ve içeriği doğru kurarak görünürlük şansınızı artırırız."}}, {"@type": "Question", "name": "Yayına çıktıktan sonra destek veriyor musunuz?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Güncelleme, yedekleme, güvenlik ve içerik desteği için bakım hizmetimiz var."}}, {"@type": "Question", "name": "Mevcut sitemi yenileyebilir misiniz?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Mevcut sitenizi inceler, yenilemeye değer yanları korur ve tasarımı ile yapıyı güncelleriz."}}, {"@type": "Question", "name": "Alan adı ve barındırma konusunda yardımcı oluyor musunuz?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, projenize uygun alan adı ve barındırma seçeneklerinde sizi yönlendiriyoruz."}}]}]}</script>
 </head>
@@ -364,6 +395,7 @@ html:not(.no-intro) .hero h1 .w:nth-child(5)>span{animation-delay:2.98s}
       <ul>
         <li><a href="#isler">İşler</a></li>
         <li><a href="#demo">Demo</a></li>
+        <li><a href="#fark">Fark</a></li>
         <li><a href="#hizmetler">Hizmetler</a></li>
         <li><a href="#seo">SEO</a></li>
         <li><a href="#surec">Süreç</a></li>
@@ -487,6 +519,26 @@ html:not(.no-intro) .hero h1 .w:nth-child(5)>span{animation-delay:2.98s}
           <div class="pane" data-p="sig"><img src="img/sadecesigorta.jpg" width="900" height="2250" alt="SadeceSigorta ana sayfa görüntüsü" loading="lazy"><span class="badge">Ekran görüntüsü</span></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="block" id="fark">
+    <div class="wrap">
+      <div class="head rv">
+        <div>
+          <span class="eyebrow">Fark</span>
+          <h2>Önce ve sonra</h2>
+        </div>
+        <p>Çizgiyi sağa sola kaydırın. Aynı marka, eskimiş bir siteyle ve tasarımı baştan kurulmuş bir siteyle.</p>
+      </div>
+      <div class="ba rv" id="ba">
+        <div class="lay old"><div class="mq">*** HOŞGELDİNİZ!!! ŞİRKETİMİZE ÇOK HOŞGELDİNİZ!!! ***</div><h5>FİRMA ADI LTD. ŞTİ.</h5><div class="lk"><a>Anasayfa</a><a>Hakkımızda</a><a>Ürünler</a><a>Galeri</a><a>Ziyaretçi Defteri</a><a>İletişim</a></div><div class="bt"><span>TIKLAYIN</span><span>BURAYA TIKLAYIN</span><span>DAHA FAZLA</span></div><div class="tx">Firmamız yıllardır sektörde hizmet vermektedir. Müşteri memnuniyeti bizim için çok önemlidir. Firmamız yıllardır sektörde hizmet vermektedir. Müşteri memnuniyeti bizim için çok önemlidir. Firmamız yıllardır sektörde hizmet vermektedir.</div><div class="ct">Ziyaretçi sayısı: 000123 · En iyi 1024x768 çözünürlükte görüntülenir</div></div>
+        <div class="lay after new"><div class="nv"><span>MARKA</span><i><b></b><b></b><b></b></i></div><div class="hr"><h5>Hızlı, net ve aranan bir site.</h5><p>Doğru yapı, sade tasarım ve ziyaretçiyi harekete geçiren akış.</p><span>TEKLİF AL</span></div><div class="cd"><div></div><div></div></div></div>
+        <span class="tagl l">Önce</span><span class="tagl r">Sonra</span>
+        <input id="ba-r" type="range" min="2" max="98" value="50" aria-label="Önce ve sonra karşılaştırma çizgisi">
+        <div class="hd" aria-hidden="true"></div>
+      </div>
+      <p class="ba-note">Örnek tasarımdır, belirli bir firmayı göstermez.</p>
     </div>
   </section>
 
@@ -633,6 +685,9 @@ html:not(.no-intro) .hero h1 .w:nth-child(5)>span{animation-delay:2.98s}
     document.querySelectorAll(".tab").forEach(function(x){var on=x===t;x.classList.toggle("on",on);x.setAttribute("aria-selected",on);});
     document.querySelectorAll(".pane").forEach(function(p){p.classList.toggle("on",p.getAttribute("data-p")===t.getAttribute("data-t"));});
     document.getElementById("demo-open").href=urls[t.getAttribute("data-t")];});});
+  var ba=document.getElementById("ba"),br=document.getElementById("ba-r");
+  if(ba&&br){br.addEventListener("input",function(){ba.style.setProperty("--p",br.value+"%");});
+    var seen=false;new IntersectionObserver(function(en){if(en[0].isIntersecting&&!seen){seen=true;if(!matchMedia("(prefers-reduced-motion: reduce)").matches){var t0=null;(function step(t){if(!t0)t0=t;var k=Math.min((t-t0)/1400,1);var v=50+Math.sin(k*Math.PI*2)*22*(1-k);br.value=v;ba.style.setProperty("--p",v+"%");if(k<1)requestAnimationFrame(step);})(performance.now());}}},{threshold:.5}).observe(ba);}
   var form = document.getElementById("contact-form");
   var note = document.getElementById("form-note");
   form.addEventListener("submit", function (e) {
