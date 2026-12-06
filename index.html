@@ -262,6 +262,7 @@ footer .links a:hover{color:var(--fg)}
 .work h3 a:hover{text-decoration:underline;text-underline-offset:6px}
 @media (max-width:520px){.vp.live{height:260px}}
 
+@media(min-width:961px){.works>.work:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 28px);justify-self:center}}
 .vp.imgvp{height:340px;background:#0b0b1a}
 .imgvp img{display:block;width:100%;height:auto;animation:ipeek 14s ease-in-out infinite}
 .work:hover .imgvp img{animation:none;transform:translateY(-62%);transition:transform 9s cubic-bezier(.45,0,.2,1)}
@@ -527,11 +528,21 @@ html:not(.no-intro) .hero h1 .w:nth-child(5)>span{animation-delay:2.98s}
         <article class="work rv">
           <div class="shot">
             <div class="bar"><i></i><i></i><i></i><span>sadecesigortam.com</span></div>
-            <div class="vp imgvp"><img src="img/sadecesigorta.jpg" width="900" height="2250" alt="SadeceSigorta sitesi ana sayfa görüntüsü" loading="lazy"></div>
+            <div class="vp live"><div class="lvs"><iframe src="https://sadecesigortam.com/" title="SadeceSigorta sitesi önizlemesi" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></div>
           </div>
-          <div class="meta"><h3><a href="http://sadecesigortam.com/" target="_blank" rel="noopener">SadeceSigorta</a></h3><ul class="tags"><li>Sigorta</li><li>Teklif formu</li><li>Mobil</li></ul></div>
+          <div class="meta"><h3><a href="https://sadecesigortam.com/" target="_blank" rel="noopener">SadeceSigorta</a></h3><ul class="tags"><li>Sigorta</li><li>Teklif formu</li><li>Mobil</li></ul></div>
           <p>Sigorta teklif toplama sitesi: branşa göre ayrı sayfalar, teklif formu ve WhatsApp yönlendirmesi. Canlı yayında.</p>
-          <a class="visit" href="http://sadecesigortam.com/" target="_blank" rel="noopener">Siteyi aç ↗</a>
+          <a class="visit" href="https://sadecesigortam.com/" target="_blank" rel="noopener">Siteyi aç ↗</a>
+        </article>
+
+        <article class="work rv">
+          <div class="shot">
+            <div class="bar"><i></i><i></i><i></i><span>denizlidecekici.com</span></div>
+            <div class="vp live"><div class="lvs"><iframe src="https://denizlidecekici.com/" title="Baydil Oto Kurtarma sitesi önizlemesi" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></div>
+          </div>
+          <div class="meta"><h3><a href="https://denizlidecekici.com/" target="_blank" rel="noopener">Baydil Oto Kurtarma</a></h3><ul class="tags"><li>Canlı site</li><li>Yerel SEO</li><li>Çift katlı taşıyıcı</li></ul></div>
+          <p>Denizli şehir içi ve Denizli–İzmir, Fethiye, Bodrum seferleri için hazırlanan site: 19 ilçe sayfası ve rota sayfalarıyla. Canlı yayında.</p>
+          <a class="visit" href="https://denizlidecekici.com/" target="_blank" rel="noopener">Siteyi aç ↗</a>
         </article>
 
         <article class="work rv">
@@ -566,7 +577,7 @@ html:not(.no-intro) .hero h1 .w:nth-child(5)>span{animation-delay:2.98s}
           <p>Binlerce ilanı hızlı listeleyen, her ilanı arama sonuçlarında bulunabilir kılan ilan portalı kurgusu.</p>
         </article>
       </div>
-      <p class="works-note">DKL Oto Kurtarma ve SadeceSigorta canlı yayındaki gerçek projelerdir. Diğer iki çalışma konsept örnektir, gerçek müşteri projesi değildir.</p>
+      <p class="works-note">DKL Oto Kurtarma, SadeceSigorta ve Baydil Oto Kurtarma canlı yayındaki gerçek projelerdir. Diğer çalışmalar konsept örnektir, gerçek müşteri projesi değildir.</p>
     </div>
   </section>
 
@@ -581,12 +592,13 @@ html:not(.no-intro) .hero h1 .w:nth-child(5)>span{animation-delay:2.98s}
       </div>
       <div class="laptop rv">
         <div class="lbar"><i></i><i></i><i></i>
-          <div class="tabs" role="tablist"><button class="tab on" role="tab" aria-selected="true" data-t="dkl">DKL Oto Kurtarma</button><button class="tab" role="tab" aria-selected="false" data-t="sig">SadeceSigorta</button></div>
+          <div class="tabs" role="tablist"><button class="tab on" role="tab" aria-selected="true" data-t="dkl">DKL Oto Kurtarma</button><button class="tab" role="tab" aria-selected="false" data-t="sig">SadeceSigorta</button><button class="tab" role="tab" aria-selected="false" data-t="bay">Baydil Oto Kurtarma</button></div>
           <a class="open" id="demo-open" href="https://akalayciotocekici.com/" target="_blank" rel="noopener">Siteyi aç ↗</a>
         </div>
         <div class="screen" id="demo-screen">
           <div class="pane on" data-p="dkl"><div class="lvs2"><iframe src="https://akalayciotocekici.com/" title="DKL Oto Kurtarma canlı önizleme" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></div>
-          <div class="pane" data-p="sig"><img src="img/sadecesigorta.jpg" width="900" height="2250" alt="SadeceSigorta ana sayfa görüntüsü" loading="lazy"><span class="badge">Ekran görüntüsü</span></div>
+          <div class="pane" data-p="sig"><div class="lvs2"><iframe src="https://sadecesigortam.com/" title="SadeceSigorta canlı önizleme" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></div>
+          <div class="pane" data-p="bay"><div class="lvs2"><iframe src="https://denizlidecekici.com/" title="Baydil Oto Kurtarma canlı önizleme" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></div>
         </div>
       </div>
     </div>
@@ -743,7 +755,7 @@ html:not(.no-intro) .hero h1 .w:nth-child(5)>span{animation-delay:2.98s}
   var scr=document.getElementById("demo-screen");
   function fit2(){if(scr)scr.style.setProperty("--s2",(scr.clientWidth/1280).toFixed(4));}
   fit2();window.addEventListener("resize",fit2);
-  var urls={dkl:"https://akalayciotocekici.com/",sig:"http://sadecesigortam.com/"};
+  var urls={dkl:"https://akalayciotocekici.com/",sig:"https://sadecesigortam.com/",bay:"https://denizlidecekici.com/"};
   document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
     document.querySelectorAll(".tab").forEach(function(x){var on=x===t;x.classList.toggle("on",on);x.setAttribute("aria-selected",on);});
     document.querySelectorAll(".pane").forEach(function(p){p.classList.toggle("on",p.getAttribute("data-p")===t.getAttribute("data-t"));});
